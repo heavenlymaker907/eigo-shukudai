@@ -51,6 +51,9 @@ button,select,input[type="search"]{min-height:44px}
 .unit-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 2px 10px}
 .unit-head h2{font-size:17px;margin:0;letter-spacing:-.01em}
 .unit-head span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 2px;padding:12px 16px;background:var(--teal-bg);border-radius:12px}
+.cat-head h2{font-size:19px;margin:0;color:var(--teal);letter-spacing:-.01em}
+.cat-head span{font-size:12.5px;color:var(--teal);white-space:nowrap;font-weight:600}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px 12px}
 .step-dot{font-size:12px;border:1px dashed var(--line2);border-radius:999px;padding:5px 9px;color:var(--muted);background:var(--surface)}
 .step-dot.done{border-style:solid;background:var(--teal-bg);color:var(--teal);border-color:transparent;font-weight:600}
@@ -149,7 +152,7 @@ body.sheet-mode .top,body.sheet-mode .controls,body.sheet-mode .result-line,body
 #pdfToast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:80;background:#1c2321;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none;max-width:92vw;text-align:center}
 #pdfToast.show{display:block}
 @media print{
-  .controls,.how,.card,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar{display:none!important}
+  .controls,.how,.card,.cat-head,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar{display:none!important}
   body{background:#fff;color:#000}
   .wrap{max-width:none;padding:0}
   .detail{box-shadow:none;border:0;display:block!important}
@@ -212,7 +215,7 @@ body.sheet-mode .top,body.sheet-mode .controls,body.sheet-mode .result-line,body
   <div id="empty" class="empty" style="display:none"><strong>見つかりませんでした</strong>検索ワードを短くするか、絞り込みを「すべて」に戻してみてください。</div>
 
   <footer class="footer">
-    <p>このページは追加演習とまとめ振り返り専用です。通常の宿題とは別に、学んだ単元を繰り返し解くために使ってください。分からない問題は、解説を読んでからもう一度自分で解き直すのがおすすめです。</p>
+    <p>このページには、単元ごとの文法問題・単元のまとめ文法問題・受験の模試を載せています。通常の宿題とは別に、学んだ単元を繰り返し解くために使ってください。分からない問題は、解説を読んでからもう一度自分で解き直すのがおすすめです。</p>
   </footer>
 </div>
 
@@ -613,6 +616,8 @@ var LEVEL_ORDER = {"基礎1":0,"基礎2":1,"標準":2,"受験":3};
 var LEVEL_LABEL = {"基礎1":"基礎レベル1","基礎2":"基礎レベル2","標準":"標準レベル","受験":"受験レベル"};
 var LEVEL_KEYS = ["基礎1","基礎2","標準","受験"];
 SETS.forEach(function(s){ if(!s.level) s.level="基礎1"; s.levelLabel = LEVEL_LABEL[s.level]; });
+var CATS = [{key:"exercise",label:"単元ごとの文法問題"},{key:"summary",label:"単元のまとめ文法問題"},{key:"mock",label:"受験の模試"}];
+function catOf(s){ if(s.unit==="志望校対策") return "mock"; if(s.type==="review" || s.id==="adv-revised") return "summary"; return "exercise"; }
 
 var state = { filter:"all", unit:"all", level:"all", query:"", sort:"new", currentId:null, showAnswers:false };
 
@@ -674,9 +679,13 @@ function render(){
   $("countQs").textContent = totalQ;
   $("resultText").textContent = list.length + " 件のセットが見つかりました";
   $("empty").style.display = list.length? "none":"block";
-  var groups = groupByUnit(list);
   var html="";
-  groups.forEach(function(g){
+  CATS.forEach(function(cat){
+    var catList = list.filter(function(s){ return catOf(s)===cat.key; });
+    if(!catList.length) return;
+    html += '<div class="cat-head"><h2>'+cat.label+'</h2><span>'+catList.length+' セット</span></div>';
+    var groups = groupByUnit(catList);
+    groups.forEach(function(g){
     g.items.sort(function(a,b){ return (LEVEL_ORDER[a.level]-LEVEL_ORDER[b.level]) || b.date.localeCompare(a.date); });
     html += '<div class="unit-head"><h2>'+g.unit+'</h2><span>'+g.items.length+' セット</span></div>';
     // level pills (which levels exist in this unit)
@@ -701,6 +710,7 @@ function render(){
         + '</article>';
     });
     html += '</div>';
+    });
   });
   $("list").innerHTML = html;
 }
