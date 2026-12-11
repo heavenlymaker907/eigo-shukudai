@@ -121,6 +121,25 @@ button,select,input[type="search"]{min-height:44px}
 .answer-box b{color:var(--teal)}
 .fill-note{font-size:13px;color:var(--muted)}
 .print-hint{font-size:12.5px;color:var(--muted);background:var(--bg);border:1px dashed var(--line2);border-radius:10px;padding:10px 12px;margin:0 18px 16px;line-height:1.6}
+.solver-overlay{position:fixed;inset:0;background:rgba(15,23,32,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+.solver-card{background:var(--surface);border-radius:16px;padding:22px;max-width:380px;width:100%;box-shadow:var(--shadow);text-align:center}
+.solver-card h3{margin:0 0 6px;font-size:18px}
+.solver-card p{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.solver-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.solver-btns .btn{justify-content:center;min-height:56px;font-size:17px}
+.solver-cancel{margin-top:12px;background:none;border:0;color:var(--muted);font-size:13.5px;cursor:pointer;padding:8px}
+.solver-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:6px 8px 6px 12px;font-size:13px;font-weight:600}
+.solver-chip button{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;min-height:30px;color:var(--text)}
+.results{padding:6px 18px 18px}
+.result-q{padding:14px 0;border-bottom:1px solid var(--line)}
+.result-q .q-text{margin-top:4px}
+.result-ans{font-size:13.5px;color:var(--teal);font-weight:700;margin-top:6px}
+.attempt{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:13.5px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;background:var(--surface2)}
+.attempt .who{font-weight:800}
+.attempt .when{color:var(--muted);font-size:12.5px}
+.attempt .mark-ok{color:var(--teal);font-weight:800}
+.attempt .mark-ng{color:#e11d48;font-weight:800}
+.result-summary{font-size:14px;line-height:1.8;padding:12px 18px 0}
 .footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.7}
 
 /* Download sheet (modal) */
@@ -175,7 +194,7 @@ body.sheet-mode .top,body.sheet-mode .controls,body.sheet-mode .result-line,body
     </div>
     <div class="how" aria-label="使い方">
       <div><strong>1. 探す</strong><span>単元名・日付・キーワードで検索できます。単元やレベル（基礎レベル1→基礎レベル2→標準レベル→受験レベル）で絞ることもできます。</span></div>
-      <div><strong>2. 解く</strong><span>「問題を見る」でそのまま解けます。選択肢を押すと、その場で正誤が分かります。</span></div>
+      <div><strong>2. 解く</strong><span>「問題を見る」でそのまま解けます。最初に解く人（生徒／先生）を選ぶと、選択問題の解答が日時と一緒にこの端末に記録され、「結果を見る」で確認できます。</span></div>
       <div><strong>3. PDFでダウンロード</strong><span>各セットの「PDFダウンロード」を押すと、その場でPDFファイルがダウンロードされます。印刷して紙のプリントとしても使えます。</span></div>
     </div>
   </header>
@@ -8731,7 +8750,7 @@ function varRankOf(s){ return /-b$/.test(s.id)?1:(/-c$/.test(s.id)?2:0); }
 var BASE_POS={}, BASE_DATE={};
 SETS.forEach(function(s,i){ var b=baseIdOf(s); if(!(b in BASE_POS)){ BASE_POS[b]=i; BASE_DATE[b]=s.date; } });
 
-var state = { filter:"all", unit:"all", level:"all", query:"", sort:"new", currentId:null, showAnswers:false };
+var state = { filter:"all", unit:"all", level:"all", query:"", sort:"new", currentId:null, showAnswers:false, solver:null, resultId:null, resultFilter:"all" };
 
 function $(id){return document.getElementById(id)}
 function filtered(){
@@ -8824,7 +8843,8 @@ function render(){
         + '<span class="tag">'+s.questions.length+'問 ・ 約'+s.mins+'分</span></div>'
         + '<div class="card-foot"><button class="btn primary" onclick="openDetail(\''+s.id+'\',false)">問題を見る</button>'
         + '<button class="btn" onclick="openDetail(\''+s.id+'\',true)">解答・解説</button>'
-        + '<button class="btn" onclick="downloadSet(\''+s.id+'\',false)">⬇ PDFダウンロード</button></div>'
+        + '<button class="btn" onclick="downloadSet(\''+s.id+'\',false)">⬇ PDFダウンロード</button>'
+        + '<button class="btn" onclick="openResults(\''+s.id+'\')">結果を見る'+(recordCount(s.id)?'（'+recordCount(s.id)+'）':'')+'</button></div>'
         + '</article>';
     });
     html += '</div>';
@@ -8832,7 +8852,135 @@ function render(){
   });
   $("list").innerHTML = html;
 }
+var RECORDS_KEY = "eigo-shukudai-records-v1";
+var SOLVER_KEY = "eigo-shukudai-solver";
+var recordsCache = null;
+function loadRecords(){
+  if(recordsCache) return recordsCache;
+  try{ recordsCache = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]"); }catch(e){ recordsCache = []; }
+  if(!Array.isArray(recordsCache)) recordsCache = [];
+  return recordsCache;
+}
+function saveRecords(){ try{ localStorage.setItem(RECORDS_KEY, JSON.stringify(recordsCache)); }catch(e){} }
+function recordsFor(setId){ return loadRecords().filter(function(r){ return r.setId===setId; }); }
+function recordCount(setId){ return recordsFor(setId).length; }
+function lastSolver(){ try{ return localStorage.getItem(SOLVER_KEY); }catch(e){ return null; } }
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function fmtDateTime(ts){
+  var d = new Date(ts);
+  function p(n){ return (n<10?"0":"")+n; }
+  return d.getFullYear()+"/"+p(d.getMonth()+1)+"/"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function questionLabel(s, qIdx){
+  var curSec=null, secCount=0, label="Question "+(qIdx+1);
+  for(var i=0;i<=qIdx;i++){
+    var q=s.questions[i];
+    if(q.sec && q.sec!==curSec){ curSec=q.sec; secCount=0; }
+    secCount++;
+    if(i===qIdx) label = q.sec ? q.sec+" ("+secCount+")" : "Question "+(qIdx+1);
+  }
+  return label;
+}
+var solverCallback = null;
+function closeSolverOverlay(){ var ov=$("solverOverlay"); if(ov) ov.remove(); }
+function askSolver(cb){
+  closeSolverOverlay();
+  solverCallback = cb;
+  var last = lastSolver();
+  var ov = document.createElement("div");
+  ov.className = "solver-overlay"; ov.id = "solverOverlay";
+  ov.innerHTML = '<div class="solver-card"><h3>解く人はどちらですか？</h3>'
+    + '<p>選択問題の解答が、解いた人と日時と一緒にこの端末に記録されます。</p>'
+    + '<div class="solver-btns">'
+    + '<button class="btn'+(last==="生徒"?" primary":"")+'" onclick="pickSolver(\'生徒\')">生徒</button>'
+    + '<button class="btn'+(last==="先生"?" primary":"")+'" onclick="pickSolver(\'先生\')">先生</button>'
+    + '</div><button class="solver-cancel" onclick="cancelSolver()">キャンセル</button></div>';
+  ov.addEventListener("click", function(e){ if(e.target===ov) cancelSolver(); });
+  document.body.appendChild(ov);
+}
+function pickSolver(name){
+  state.solver = name;
+  try{ localStorage.setItem(SOLVER_KEY, name); }catch(e){}
+  closeSolverOverlay();
+  var chip = $("solverChipName"); if(chip) chip.textContent = name;
+  if(solverCallback){ var cb=solverCallback; solverCallback=null; cb(); }
+}
+function cancelSolver(){ closeSolverOverlay(); solverCallback=null; }
+function switchSolver(){ askSolver(null); }
 function openDetail(id, showAns, printMode){
+  askSolver(function(){ renderDetail(id, showAns, printMode); });
+}
+function openResults(id){
+  state.resultId = id; state.currentId = id;
+  renderResults();
+}
+function setResultFilter(v){ state.resultFilter = v; renderResults(); }
+function deleteRecords(){
+  var s = SETS.find(function(x){return x.id===state.resultId});
+  if(!s) return;
+  if(!confirm("「"+s.title+"」の記録をすべて削除しますか？")) return;
+  recordsCache = loadRecords().filter(function(r){ return r.setId!==state.resultId; });
+  saveRecords();
+  renderResults();
+}
+function renderResults(){
+  var s = SETS.find(function(x){return x.id===state.resultId});
+  if(!s) return;
+  var d = $("detail");
+  var recs = recordsFor(s.id);
+  var f = state.resultFilter;
+  var choiceQs = [];
+  s.questions.forEach(function(q,idx){ if(q.choices) choiceQs.push(idx); });
+  var html = '';
+  html += '<div class="detail-head"><span class="badge badge-extra">結果 ・ '+s.unit+' ・ '+s.step+' ・ '+s.levelLabel+'</span>'
+    + '<h2>'+s.title+'</h2><p>選択問題の記録（この端末に保存されています）</p></div>';
+  html += '<div class="detail-toolbar"><div class="toggle" role="group" aria-label="表示切替">'
+    + '<button class="'+(f==="all"?"active":"")+'" onclick="setResultFilter(\'all\')">すべて</button>'
+    + '<button class="'+(f==="生徒"?"active":"")+'" onclick="setResultFilter(\'生徒\')">生徒</button>'
+    + '<button class="'+(f==="先生"?"active":"")+'" onclick="setResultFilter(\'先生\')">先生</button></div>'
+    + '<span class="spacer"></span>'
+    + (recs.length?'<button class="btn" onclick="deleteRecords()">記録を削除</button>':'')
+    + '<button class="btn" onclick="closeDetail()">閉じる</button></div>';
+  html += '<div class="result-summary">';
+  if(!recs.length){
+    html += 'まだ記録がありません。「問題を見る」から解くと、選択問題の解答がここに残ります。';
+  } else {
+    html += '選択問題 '+choiceQs.length+'問 ・ 記録 '+recs.length+'件<br>';
+    ["生徒","先生"].forEach(function(who){
+      var attempted=0, correctFirst=0;
+      choiceQs.forEach(function(idx){
+        var rs = recs.filter(function(r){ return r.qIdx===idx && r.solver===who; });
+        if(rs.length){ attempted++; if(rs[0].correct) correctFirst++; }
+      });
+      if(attempted) html += who+'：'+attempted+'問に解答、最初の解答で '+correctFirst+'問正解<br>';
+    });
+  }
+  html += '</div>';
+  html += '<div class="results">';
+  choiceQs.forEach(function(idx){
+    var q = s.questions[idx];
+    var rs = recs.filter(function(r){ return r.qIdx===idx && (f==="all" || r.solver===f); });
+    html += '<div class="result-q"><div class="q-num">'+questionLabel(s,idx)+'</div>'
+      + '<div class="q-text">'+q.q+'</div>'
+      + '<div class="result-ans">正解：'+String.fromCharCode(65+q.answer)+'　'+esc(q.choices[q.answer])+'</div>';
+    if(!rs.length){
+      html += '<div class="attempt"><span class="when">まだ記録がありません</span></div>';
+    } else {
+      rs.slice().reverse().forEach(function(r){
+        html += '<div class="attempt"><span class="who">'+r.solver+'</span>'
+          + '<span class="when">'+fmtDateTime(r.ts)+'</span>'
+          + '<span>'+String.fromCharCode(65+r.choiceIdx)+'　'+esc(r.choiceText)+'</span>'
+          + '<span class="'+(r.correct?'mark-ok':'mark-ng')+'">'+(r.correct?'○ 正解':'× 不正解')+'</span></div>';
+      });
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  d.innerHTML = html;
+  d.classList.add("open");
+  d.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function renderDetail(id, showAns, printMode){
   state.currentId=id; state.showAnswers=!!showAns;
   var s = SETS.find(function(x){return x.id===id});
   if(!s) return;
@@ -8840,7 +8988,7 @@ function openDetail(id, showAns, printMode){
   var html = '';
   html += '<div class="detail-head"><span class="badge '+(s.type==="review"?"badge-review":"badge-extra")+'">'+s.typeLabel+' ・ '+s.unit+' ・ '+s.step+' ・ '+s.levelLabel+'</span>'
     + '<h2>'+s.title+'</h2><p>'+s.dateLabel+' 追加 ・ 全'+s.questions.length+'問 ・ 目安 '+s.mins+'分<br>'+s.desc+'</p></div>';
-  html += '<div class="detail-toolbar"><div class="toggle" role="group" aria-label="表示切替"><button id="tbQ" class="'+(!state.showAnswers?'active':'')+'" onclick="setAns(false)">問題のみ</button><button id="tbA" class="'+(state.showAnswers?'active':'')+'" onclick="setAns(true)">解答・解説を表示</button></div><span class="spacer"></span><button class="btn" onclick="closeDetail()">閉じる</button><button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button><button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
+  html += '<div class="detail-toolbar"><div class="toggle" role="group" aria-label="表示切替"><button id="tbQ" class="'+(!state.showAnswers?'active':'')+'" onclick="setAns(false)">問題のみ</button><button id="tbA" class="'+(state.showAnswers?'active':'')+'" onclick="setAns(true)">解答・解説を表示</button></div><span class="solver-chip">記録中：<span id="solverChipName">'+(state.solver||"")+'</span><button onclick="switchSolver()">切り替え</button></span><span class="spacer"></span><button class="btn" onclick="closeDetail()">閉じる</button><button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button><button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
   html += '<p class="print-hint">「PDFでダウンロード」を押すと、その場でPDFファイルがダウンロードされます。作成には少し時間がかかることがあります。ダウンロードしたPDFはそのまま印刷して使えます。</p>';
   if(s.points){ html += '<div class="points"><strong>ポイント復習</strong><ul>' + s.points.split("／").map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></div>'; }
   html += '<div class="qs" id="qs">';
@@ -8890,11 +9038,22 @@ function checkChoice(btn, qIdx, cIdx){
   else { btn.classList.add("wrong"); choices[q.answer].classList.add("correct"); }
   var ans = document.getElementById("ans-"+qIdx);
   if(ans) ans.classList.add("show");
+  // 回答を記録する（解いた人・日時・選んだ選択肢・正誤）
+  if(state.solver){
+    loadRecords().push({
+      setId: s.id, qIdx: qIdx, label: questionLabel(s, qIdx),
+      choiceIdx: cIdx, choiceText: q.choices[cIdx],
+      answerIdx: q.answer, answerText: q.choices[q.answer],
+      correct: cIdx===q.answer, solver: state.solver, ts: new Date().toISOString()
+    });
+    if(recordsCache.length>8000) recordsCache = recordsCache.slice(recordsCache.length-8000);
+    saveRecords();
+  }
   // update toggle UI
   var ba=document.getElementById("tbA"), bq=document.getElementById("tbQ");
   // keep as is; answers partially shown is fine
 }
-function closeDetail(){ $("detail").classList.remove("open"); $("detail").innerHTML=""; state.currentId=null; window.scrollTo({top:0,behavior:"smooth"}); }
+function closeDetail(){ $("detail").classList.remove("open"); $("detail").innerHTML=""; state.currentId=null; render(); window.scrollTo({top:0,behavior:"smooth"}); }
 function plainText(html){
   var d=document.createElement("div"); d.innerHTML=html.replace(/<br\s*\/?>/gi,"\n");
   return (d.textContent||"").replace(/\u00a0/g," ").trim();
