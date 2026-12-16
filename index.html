@@ -106,7 +106,20 @@ button,select,input[type="search"]{min-height:44px}
 .sec-note{font-size:13px;color:var(--muted);margin:0 0 2px}
 .points{margin:14px 18px 0;background:var(--blue-bg);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.8}
 .points strong{display:block;font-size:12.5px;letter-spacing:.04em;margin-bottom:4px;color:var(--navy)}
-.points ul{margin:0;padding-left:18px}
+.points ul{margin:6px 0 0;padding-left:18px}
+.points summary{list-style:none;cursor:pointer;font-weight:800;color:var(--navy);font-size:14px;display:flex;align-items:center;min-height:30px}
+.points summary::-webkit-details-marker{display:none}
+.points summary::after{content:"▾";margin-left:8px;transition:transform .2s}
+.points[open] summary::after{transform:rotate(180deg)}
+.points summary .hint{font-weight:600;font-size:12px;color:var(--muted);margin-left:auto}
+.points[open] summary .hint{display:none}
+.how-wrap{margin-top:16px}
+.how-wrap summary{list-style:none;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.how-wrap summary::-webkit-details-marker{display:none}
+.how-wrap summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+.how-wrap[open] summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0}
+.how-wrap[open] summary::after{transform:rotate(180deg)}
+.how-wrap .how{margin-top:0;border-top:0;border-radius:0 0 var(--radius) var(--radius)}
 .q-text{font-size:15.5px;line-height:1.7;margin:6px 0 10px;overflow-wrap:break-word}
 .q-text .en{font-family:Georgia,"Times New Roman",serif;font-size:16.5px}
 .blank{display:inline-block;min-width:72px;border-bottom:2px solid var(--text);text-align:center;font-weight:700}
@@ -197,7 +210,7 @@ body.detail-mode .wrap{padding-bottom:92px}
 #pdfToast.show{display:block}
 body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
 @media print{
-  .controls,.how,.card,.cat-head,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar,#homeBar{display:none!important}
+  .controls,.how-wrap,.how,.card,.cat-head,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar,#homeBar{display:none!important}
   body{background:#fff;color:#000}
   .wrap{max-width:none;padding:0}
   .detail{box-shadow:none;border:0;display:block!important}
@@ -218,11 +231,14 @@ body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
       <span class="pill">全 <b id="countQs">—</b> 問</span>
       <span class="pill">最終追加 <b>2026年12月16日</b></span>
     </div>
+    <details class="how-wrap" id="howWrap">
+      <summary>使い方</summary>
     <div class="how" aria-label="使い方">
       <div><strong>1. 探す</strong><span>単元名・日付・キーワードで検索できます。単元やレベル（基礎レベル1→基礎レベル2→標準レベル→受験レベル）で絞ることもできます。</span></div>
       <div><strong>2. 解く</strong><span>「問題を見る」でそのまま解けます。最初に解く人（生徒／先生）を選ぶと、選択問題の解答が日時と一緒にこの端末に記録され、「結果を見る」で確認できます。</span></div>
       <div><strong>3. PDFでダウンロード</strong><span>各セットの「PDFダウンロード」を押すと、その場でPDFファイルがダウンロードされます。印刷して紙のプリントとしても使えます。</span></div>
     </div>
+    </details>
   </header>
 
   <div class="controls" id="controls">
@@ -12216,7 +12232,7 @@ function renderDetail(id, showAns, printMode){
     + '<h2>'+s.title+'</h2><p>'+s.dateLabel+' 追加 ・ 全'+s.questions.length+'問 ・ 目安 '+s.mins+'分<br>'+s.desc+'</p></div>';
   html += '<div class="detail-toolbar"><div class="toggle" role="group" aria-label="表示切替"><button id="tbQ" class="'+(!state.showAnswers?'active':'')+'" onclick="setAns(false)">問題のみ</button><button id="tbA" class="'+(state.showAnswers?'active':'')+'" onclick="setAns(true)">解答・解説を表示</button></div><span class="solver-chip">記録中：<span id="solverChipName">'+(state.solver||"")+'</span><button onclick="switchSolver()">切り替え</button></span><span class="spacer"></span><button class="btn" onclick="closeDetail()">⌂ ホームに戻る</button><button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button><button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
   html += '<p class="print-hint">「PDFでダウンロード」を押すと、その場でPDFファイルがダウンロードされます。作成には少し時間がかかることがあります。ダウンロードしたPDFはそのまま印刷して使えます。</p>';
-  if(s.points){ html += '<div class="points"><strong>ポイント復習</strong><ul>' + s.points.split("／").map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></div>'; }
+  if(s.points){ var pItems=s.points.split("／"); html += '<details class="points"><summary>ポイント復習（'+pItems.length+'項目）<span class="hint">タップで開く</span></summary><ul>' + pItems.map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></details>'; }
   html += '<div class="qs" id="qs">';
   var curSec = null, secCount = 0;
   s.questions.forEach(function(q, idx){
@@ -12645,6 +12661,12 @@ var searchTimer=null;
 $("search").addEventListener("input", function(){ var v=this.value; clearTimeout(searchTimer); searchTimer=setTimeout(function(){ state.query=v; render(); },120); });
 $("sort").addEventListener("change", function(){ state.sort=this.value; render(); });
 
+(function(){
+  var w=$("howWrap"); if(!w) return;
+  try{
+    if(!localStorage.getItem("eigo-shukudai-how-seen")){ w.open=true; localStorage.setItem("eigo-shukudai-how-seen","1"); }
+  }catch(e){ w.open=true; }
+})();
 render();
 </script>
 </body>
