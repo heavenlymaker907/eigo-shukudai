@@ -160,6 +160,13 @@ button,select,input[type="search"]{min-height:44px}
 #printSheet{display:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-top:16px}
 body.sheet-mode #printSheet{display:block}
 body.sheet-mode .top,body.sheet-mode .controls,body.sheet-mode .result-line,body.sheet-mode #list,body.sheet-mode #empty,body.sheet-mode .footer,body.sheet-mode #detail{display:none!important}
+body.detail-mode .controls,body.detail-mode .result-line{display:none!important}
+@media(max-width:700px){
+  .controls{padding:10px 0 8px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0}
+}
 .sheet-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--surface2)}
 .sheet-toolbar .spacer{flex:1}
 .sheet-body{padding:18px}
@@ -8982,6 +8989,7 @@ function copyRecords(){
 function renderResults(){
   var s = SETS.find(function(x){return x.id===state.resultId});
   if(!s) return;
+  document.body.classList.add("detail-mode");
   var d = $("detail");
   var recs = recordsFor(s.id);
   var f = state.resultFilter;
@@ -9040,6 +9048,7 @@ function renderDetail(id, showAns, printMode){
   state.currentId=id; state.showAnswers=!!showAns;
   var s = SETS.find(function(x){return x.id===id});
   if(!s) return;
+  document.body.classList.add("detail-mode");
   var d = $("detail");
   var html = '';
   html += '<div class="detail-head"><span class="badge '+(s.type==="review"?"badge-review":"badge-extra")+'">'+s.typeLabel+' ・ '+s.unit+' ・ '+s.step+' ・ '+s.levelLabel+'</span>'
@@ -9109,7 +9118,7 @@ function checkChoice(btn, qIdx, cIdx){
   var ba=document.getElementById("tbA"), bq=document.getElementById("tbQ");
   // keep as is; answers partially shown is fine
 }
-function closeDetail(){ $("detail").classList.remove("open"); $("detail").innerHTML=""; state.currentId=null; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function closeDetail(){ document.body.classList.remove("detail-mode"); $("detail").classList.remove("open"); $("detail").innerHTML=""; state.currentId=null; render(); window.scrollTo({top:0,behavior:"smooth"}); }
 function plainText(html){
   var d=document.createElement("div"); d.innerHTML=html.replace(/<br\s*\/?>/gi,"\n");
   return (d.textContent||"").replace(/\u00a0/g," ").trim();
