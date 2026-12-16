@@ -161,6 +161,12 @@ button,select,input[type="search"]{min-height:44px}
 body.sheet-mode #printSheet{display:block}
 body.sheet-mode .top,body.sheet-mode .controls,body.sheet-mode .result-line,body.sheet-mode #list,body.sheet-mode #empty,body.sheet-mode .footer,body.sheet-mode #detail{display:none!important}
 body.detail-mode .controls,body.detail-mode .result-line{display:none!important}
+#homeBar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+body.detail-mode #homeBar{display:flex}
+body.detail-mode .wrap{padding-bottom:92px}
+#homeBar button{font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--navy);border:none;border-radius:999px;padding:13px 34px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.22);min-width:min(320px,86vw)}
+@media(prefers-color-scheme:dark){#homeBar button{background:#eef0f2;color:#111}}
+#homeBar button:active{transform:scale(.98)}
 @media(max-width:700px){
   .controls{padding:10px 0 8px}
   .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -178,7 +184,7 @@ body.detail-mode .controls,body.detail-mode .result-line{display:none!important}
 #pdfToast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:80;background:#1c2321;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none;max-width:92vw;text-align:center}
 #pdfToast.show{display:block}
 @media print{
-  .controls,.how,.card,.cat-head,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar{display:none!important}
+  .controls,.how,.card,.cat-head,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar,#homeBar{display:none!important}
   body{background:#fff;color:#000}
   .wrap{max-width:none;padding:0}
   .detail{box-shadow:none;border:0;display:block!important}
@@ -246,6 +252,8 @@ body.detail-mode .controls,body.detail-mode .result-line{display:none!important}
 </div>
 
 <div id="pdfToast" role="status"></div>
+
+<div id="homeBar"><button onclick="closeDetail()" aria-label="ホームに戻る">⌂ ホームに戻る</button></div>
 
 <!-- Download sheet (fallback) -->
 <div id="dlModal" class="dl-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
@@ -9628,7 +9636,7 @@ function renderResults(){
     + '<button class="'+(f==="先生"?"active":"")+'" onclick="setResultFilter(\'先生\')">先生</button></div>'
     + '<span class="spacer"></span>'
     + (recs.length?'<button class="btn" id="copyRecBtn" onclick="copyRecords()">記録をコピー</button><button class="btn" onclick="deleteRecords()">記録を削除</button>':'')
-    + '<button class="btn" onclick="closeDetail()">閉じる</button></div>';
+    + '<button class="btn" onclick="closeDetail()">⌂ ホームに戻る</button></div>';
   html += '<div class="result-summary">';
   if(!recs.length){
     html += 'まだ記録がありません。「問題を見る」から解くと、選択問題の解答がここに残ります。';
@@ -9677,7 +9685,7 @@ function renderDetail(id, showAns, printMode){
   var html = '';
   html += '<div class="detail-head"><span class="badge '+(s.type==="review"?"badge-review":"badge-extra")+'">'+s.typeLabel+' ・ '+s.unit+' ・ '+s.step+' ・ '+s.levelLabel+'</span>'
     + '<h2>'+s.title+'</h2><p>'+s.dateLabel+' 追加 ・ 全'+s.questions.length+'問 ・ 目安 '+s.mins+'分<br>'+s.desc+'</p></div>';
-  html += '<div class="detail-toolbar"><div class="toggle" role="group" aria-label="表示切替"><button id="tbQ" class="'+(!state.showAnswers?'active':'')+'" onclick="setAns(false)">問題のみ</button><button id="tbA" class="'+(state.showAnswers?'active':'')+'" onclick="setAns(true)">解答・解説を表示</button></div><span class="solver-chip">記録中：<span id="solverChipName">'+(state.solver||"")+'</span><button onclick="switchSolver()">切り替え</button></span><span class="spacer"></span><button class="btn" onclick="closeDetail()">閉じる</button><button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button><button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
+  html += '<div class="detail-toolbar"><div class="toggle" role="group" aria-label="表示切替"><button id="tbQ" class="'+(!state.showAnswers?'active':'')+'" onclick="setAns(false)">問題のみ</button><button id="tbA" class="'+(state.showAnswers?'active':'')+'" onclick="setAns(true)">解答・解説を表示</button></div><span class="solver-chip">記録中：<span id="solverChipName">'+(state.solver||"")+'</span><button onclick="switchSolver()">切り替え</button></span><span class="spacer"></span><button class="btn" onclick="closeDetail()">⌂ ホームに戻る</button><button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button><button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
   html += '<p class="print-hint">「PDFでダウンロード」を押すと、その場でPDFファイルがダウンロードされます。作成には少し時間がかかることがあります。ダウンロードしたPDFはそのまま印刷して使えます。</p>';
   if(s.points){ html += '<div class="points"><strong>ポイント復習</strong><ul>' + s.points.split("／").map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></div>'; }
   html += '<div class="qs" id="qs">';
