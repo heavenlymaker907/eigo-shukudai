@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>英文読解 — 英文和訳｜英語宿題</title>
+<style>
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --surface2:#fcfcfb; --line:#e6e2d9; --line2:#ddd8cc;
+  --text:#1c2321; --muted:#6b7280; --muted2:#8a8f98;
+  --navy:#1a365d; --teal:#0f766e; --teal-bg:#e6f4f1; --amber:#92400e; --amber-bg:#fef3c7;
+  --rose:#9f1239; --rose-bg:#fff1f2; --blue-bg:#eff6ff;
+  --radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111417; --surface:#1a1e23; --surface2:#1e2329; --line:#2a2f36; --line2:#333a44; --text:#eef0f2; --muted:#9aa3ad; --muted2:#7c8691; --navy:#93c5fd; --teal:#2dd4bf; --teal-bg:#0f2e2a; --amber-bg:#2f2410; --rose-bg:#33121b; --blue-bg:#17233a; --shadow:0 1px 3px rgba(0,0,0,.3)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+button{font:inherit;min-height:44px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+.top{padding:22px 0 6px}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:8px 14px;min-height:40px}
+.top h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:14px 0 0;font-weight:800}
+.top p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.top-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:12.5px;color:var(--muted)}
+.pill b{color:var(--text)}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.how div{font-size:13.5px}
+.how strong{display:block;font-size:13px;margin-bottom:2px}
+.how span{color:var(--muted);font-size:13px;line-height:1.5;display:block}
+@media(max-width:640px){.how{grid-template-columns:1fr}.top h1{font-size:24px}}
+.how-wrap{margin-top:16px}
+.how-wrap summary{list-style:none;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.how-wrap summary::-webkit-details-marker{display:none}
+.how-wrap summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+.how-wrap[open] summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0}
+.how-wrap[open] summary::after{transform:rotate(180deg)}
+.how-wrap .how{margin-top:0;border-top:0;border-radius:0 0 var(--radius) var(--radius)}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 12px;padding:12px 16px;background:var(--teal-bg);border-radius:12px}
+.cat-head h2{font-size:19px;margin:0;color:var(--teal);letter-spacing:-.01em}
+.cat-head span{font-size:12.5px;color:var(--teal);white-space:nowrap;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.badge{font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.badge-extra{background:var(--blue-bg);color:var(--navy)}
+.date{font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.card h3{margin:0;font-size:16.5px;line-height:1.4;letter-spacing:-.01em;overflow-wrap:break-word}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface2)}
+.card-foot{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600;min-height:42px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.btn.primary{background:#eef0f2;color:#111;border-color:#eef0f2}}
+.btn:active{transform:scale(.98)}
+.footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.7}
+
+/* Detail */
+.detail{display:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-top:16px}
+.detail.open{display:block}
+.detail-head{padding:18px 18px 14px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.detail-head h2{margin:6px 0 4px;font-size:20px;line-height:1.3}
+.detail-head p{margin:0;color:var(--muted);font-size:13.5px}
+.detail-toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);align-items:center}
+.detail-toolbar .spacer{flex:1}
+.toggle{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.toggle button{border:0;background:transparent;padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13.5px;min-height:40px;color:var(--text)}
+.toggle button.active{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:700}
+.qs{padding:6px 18px 18px}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q-num{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--teal);text-transform:uppercase}
+.q-en{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;line-height:1.65;margin:6px 0 8px;overflow-wrap:break-word}
+.guide{display:none;background:var(--amber-bg);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.7;margin:0 0 10px}
+.guide.show{display:block}
+.guide b{color:var(--amber)}
+.ans-btn{min-height:40px}
+.answer-box{display:none;margin-top:10px;background:var(--teal-bg);border-radius:10px;padding:12px 13px;font-size:14.5px;line-height:1.75;overflow-wrap:break-word}
+.answer-box.show{display:block}
+.answer-box .ja{font-weight:700}
+.answer-box .point{margin-top:6px;font-size:13.5px;color:var(--text)}
+.answer-box .point b{color:var(--teal)}
+body.detail-mode .top,body.detail-mode #listWrap,body.detail-mode .footer{display:none!important}
+#homeBar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+body.detail-mode #homeBar{display:flex}
+body.detail-mode .wrap{padding-bottom:92px}
+#homeBar button{font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--navy);border:none;border-radius:999px;padding:13px 34px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.22);min-width:min(320px,86vw)}
+@media(prefers-color-scheme:dark){#homeBar button{background:#eef0f2;color:#111}}
+#homeBar button:active{transform:scale(.98)}
+@media(max-width:700px){
+  .wrap{padding:0 12px 56px}
+  .card{padding:14px}
+  .card-foot{display:grid;grid-template-columns:1fr 1fr}
+  .card-foot .btn{justify-content:center}
+  .detail-head{padding:16px 14px 12px}
+  .detail-toolbar{padding:10px 14px}
+  .detail-toolbar .btn{flex:1 1 auto;justify-content:center}
+  .qs{padding:6px 14px 18px}
+}
+#pdfToast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:80;background:#1c2321;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.3);display:none;max-width:92vw;text-align:center}
+#pdfToast.show{display:block}
+body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
+.dl-backdrop{position:fixed;inset:0;background:rgba(10,14,18,.55);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.dl-backdrop{align-items:center;padding:20px}}
+.dl-card{background:var(--surface);color:var(--text);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 12px 40px rgba(0,0,0,.28)}
+@media(min-width:640px){.dl-card{border-radius:18px;padding-bottom:18px}}
+.dl-card h2{margin:0 0 4px;font-size:18px;line-height:1.35}
+.dl-meta{margin:0 0 8px;color:var(--muted);font-size:13px}
+.dl-note{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
+.dl-actions{display:grid;gap:8px;margin-top:14px}
+.dl-actions .btn{justify-content:center;text-align:center;width:100%}
+.dl-main{font-size:15px;padding:12px 14px}
+.dl-close{width:100%;justify-content:center;margin-top:14px}
+@media print{
+  .how-wrap,.how,.card,.cat-head,.footer,.detail-toolbar,#homeBar,.top-meta,.back-link,.ans-btn,.dl-backdrop{display:none!important}
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  .detail{box-shadow:none;border:0;display:block!important}
+  .answer-box{display:none}
+  .answer-box.show{display:block;background:#f3f4f6}
+  .guide{display:none}
+  .guide.show{display:block;background:#f9f5e8}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back-link" href="index.html">← 文法問題のページへ</a>
+    <h1>英文読解 — 英文和訳</h1>
+    <p>一文ずつ英文を読み、日本語に訳す練習です。受験でよく出る文法・慣用句・単語を盛り込んだ、構造を読まないと訳せない文を集めています。</p>
+    <div class="top-meta">
+      <span class="pill">公開中 <b id="countSets">—</b> セット</span>
+      <span class="pill">全 <b id="countQs">—</b> 問</span>
+      <span class="pill">最終追加 <b>2026年12月18日</b></span>
+    </div>
+    <details class="how-wrap" id="howWrap">
+      <summary>使い方</summary>
+    <div class="how" aria-label="使い方">
+      <div><strong>1. 訳す</strong><span>セットを開いて、英文を声に出して読み、日本語に訳してみましょう。主語と動詞、修飾の切れ目を意識するのがコツです。</span></div>
+      <div><strong>2. ガイドと解答</strong><span>難しい語彙・表現のガイドは「ガイドあり／なし」で切り替えられます。解答は問題ごとに「解答を見る」で開き、模範訳と文法ポイントを確認できます。</span></div>
+      <div><strong>3. PDFでダウンロード</strong><span>各セットの「PDFダウンロード」で、その場でPDFが保存できます。問題のみのPDFは、ガイドの表示設定（あり／なし）がそのまま反映されます。</span></div>
+    </div>
+    </details>
+  </header>
+
+  <div id="listWrap">
+    <div class="cat-head"><h2>英文和訳セット</h2><span id="catCount"></span></div>
+    <div class="grid" id="list"></div>
+  </div>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <footer class="footer">
+    英文和訳の練習ページです。文法問題は<a href="index.html">文法問題のページ</a>にあります。
+  </footer>
+</div>
+<div id="homeBar"><button onclick="closeDetail()" aria-label="ホームに戻る">⌂ ホームに戻る</button></div>
+<div id="pdfToast" role="status"></div>
+<div class="dl-backdrop" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+  <div class="dl-card">
+    <h2 id="dlTitle">PDFができました</h2>
+    <p class="dl-meta" id="dlMeta"></p>
+    <p class="dl-note" id="dlNote"></p>
+    <div class="dl-actions">
+      <a class="btn primary dl-main" id="dlSave" href="#" download>この端末に保存する（PDF）</a>
+      <a class="btn" id="dlOpen" href="#" target="_blank" rel="noopener">PDFを開く</a>
+    </div>
+    <button class="btn dl-close" id="dlCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<script>
+var SETS = [{"id": "tr-a", "letter": "A", "title": "英文和訳 A — 文型とit", "desc": "SVOC・SVOO・形式主語と形式目的語のit・知覚動詞と使役動詞を中心に、文の骨格を読み取る練習です。", "dateLabel": "2026年12月18日", "questions": [{"en": "Regular exercise makes your body stronger and your mind clearer.", "ja": "定期的な運動は、体をより強くし、心をよりすっきりさせる。", "point": "make＋O＋C（形容詞）のSVOC。「OをCにする」。your body stronger と your mind clearer というO＋Cの組が2つ並んでいる点に注意する。", "guide": "regular：定期的な"}, {"en": "Our teacher had us rehearse the song many times before the concert.", "ja": "先生はコンサートの前に、私たちにその歌を何度も練習させた。", "point": "使役動詞 have＋O＋動詞の原形。「Oに～させる」。make ほど強制的ではなく、頼んで・手配してさせる場面で使う。", "guide": "rehearse：練習する・リハーサルする"}, {"en": "Please keep the door closed while the baby is sleeping.", "ja": "赤ちゃんが寝ている間は、ドアを閉めたままにしておいてください。", "point": "keep＋O＋C（過去分詞）のSVOC。「OをCの状態に保つ」。while 以下は「～の間」の副詞節。", "guide": ""}, {"en": "People call this small island the pearl of the sea.", "ja": "人々はこの小さな島を「海の真珠」と呼んでいる。", "point": "call＋O＋C（名詞）のSVOC。「OをCと呼ぶ」。the pearl of the sea が補語で、島の別名を表す。", "guide": "pearl：真珠"}, {"en": "Many people regard health as the most important thing in life.", "ja": "多くの人は、健康を人生で最も大切なものだと考えている。", "point": "regard A as B「AをBとみなす」のSVOC。as 以下が補語にあたる。consider は as を付けず consider A B の形になる点に注意。", "guide": "regard A as B：AをBとみなす"}, {"en": "The city gave young artists a free place to work.", "ja": "市は若い芸術家たちに、無料で使える仕事場を与えた。", "point": "give＋人＋物 のSVOO。第4文型は「人に物を～する」。to work は place を修飾する不定詞の形容詞的用法。", "guide": "free：無料の"}, {"en": "My grandfather taught me the importance of keeping promises.", "ja": "祖父は私に、約束を守ることの大切さを教えてくれた。", "point": "teach＋人＋物 のSVOO。keeping promises は動名詞で、of の目的語になっている。", "guide": "importance：大切さ／keep a promise：約束を守る"}, {"en": "She bought her daughter a pair of warm gloves.", "ja": "彼女は娘に暖かい手袋を1組買ってあげた。", "point": "buy＋人＋物 のSVOO。buy 型は前置詞に直すと for を使う（buy a pair of gloves for her daughter）。", "guide": "a pair of：1組の／gloves：手袋"}, {"en": "It is important to review what you learned in class.", "ja": "授業で学んだことを復習することが大切だ。", "point": "形式主語 it の文。真の主語は to review 以下。what you learned は「学んだこと」という名詞節。", "guide": "review：復習する"}, {"en": "It is difficult for beginners to read this thick novel.", "ja": "初心者がこの分厚い小説を読むのは難しい。", "point": "形式主語 it＋for A＋to不定詞。for beginners が不定詞の意味上の主語で、「初心者にとって」と読む。", "guide": "beginner：初心者／thick：分厚い／novel：小説"}, {"en": "It is said that this castle was built four hundred years ago.", "ja": "この城は400年前に建てられたと言われている。", "point": "It is said that ～「～と言われている」。that 以下が真の主語で、was built は受動態の過去形。", "guide": "castle：城"}, {"en": "It takes about thirty minutes to walk to the station.", "ja": "駅まで歩いて約30分かかる。", "point": "It takes＋時間＋to不定詞「～するのに（時間が）かかる」。it は形式主語で訳さない。", "guide": "take：（時間が）かかる"}, {"en": "Smartphones make it easy to check train times anywhere.", "ja": "スマートフォンのおかげで、どこでも電車の時刻を簡単に確認できる。", "point": "make＋it（形式目的語）＋形容詞＋to不定詞。真の目的語は to check 以下で、it は訳さない。", "guide": ""}, {"en": "He found it hard to apologize to his old friend.", "ja": "彼は昔の友人に謝るのが難しいと感じた。", "point": "find＋it（形式目的語）＋形容詞＋to不定詞。「～するのが難しいとわかる・感じる」。hard＝difficult。", "guide": "apologize to：～に謝る"}, {"en": "I saw a tall man enter the building through the back door.", "ja": "背の高い男が裏口から建物に入っていくのを見た。", "point": "知覚動詞 see＋O＋動詞の原形。「Oが～するのを見る」。enter は原形で、動作全体を見たことを表す。", "guide": "through：～を通って／back door：裏口"}, {"en": "We heard someone playing the piano in the next room.", "ja": "隣の部屋で誰かがピアノを弾いているのが聞こえた。", "point": "知覚動詞 hear＋O＋現在分詞。「Oが～しているのが聞こえる」。分詞は動作の途中であることを表す。", "guide": ""}, {"en": "She felt her heart beating fast before the race.", "ja": "レースの前、彼女は心臓が速く鼓動しているのを感じた。", "point": "知覚動詞 feel＋O＋現在分詞。「Oが～しているのを感じる」。beating は heart の動作。", "guide": "beat：鼓動する"}, {"en": "The heavy rain made us cancel the school trip.", "ja": "大雨のため、私たちは修学旅行を中止しなければならなかった。", "point": "使役動詞 make＋O＋動詞の原形。「Oに（無理に）～させる」。主語が無生物なので「～のため～せざるを得ない」と訳すと自然。", "guide": "cancel：中止する"}, {"en": "My parents let me stay up late on weekends.", "ja": "両親は週末、私が夜更かしするのを許してくれる。", "point": "使役動詞 let＋O＋動詞の原形。「Oが～するのを許す」。make（強制）との意味の違いに注意。", "guide": "stay up late：夜更かしする"}, {"en": "He had his bicycle repaired at the shop near school.", "ja": "彼は学校の近くの店で自転車を修理してもらった。", "point": "have＋O＋過去分詞。「Oを～してもらう」。repaired は受け身の意味で、自転車が修理される側。", "guide": "repair：修理する"}]}, {"id": "tr-b", "letter": "B", "title": "英文和訳 B — 関係詞と分詞", "desc": "関係代名詞・関係副詞と、分詞の後置修飾・分詞構文を中心に、修飾関係を読み取る練習です。", "dateLabel": "2026年12月18日", "questions": [{"en": "The scientist who discovered the new species received an award.", "ja": "その新種を発見した科学者は賞を受けた。", "point": "主格の関係代名詞 who。who discovered the new species が先行詞 The scientist を修飾し、文の動詞は received。", "guide": "scientist：科学者／species：種／award：賞"}, {"en": "The bridge which connects the two islands was built in 1990.", "ja": "2つの島を結ぶ橋は1990年に建てられた。", "point": "主格の関係代名詞 which（物が先行詞）。which connects the two islands が The bridge を修飾し、動詞は was built（受動態）。", "guide": "connect：結ぶ"}, {"en": "The book I borrowed from the library was very interesting.", "ja": "図書館から借りた本はとても面白かった。", "point": "目的格の関係代名詞（that / which）の省略。I borrowed が The book を修飾する。主語が長く、動詞は was。", "guide": ""}, {"en": "This is the best movie that I have ever seen.", "ja": "これは私が今まで見た中で最高の映画だ。", "point": "最上級の先行詞には関係代名詞 that を使うのが普通。have ever seen は経験を表す現在完了。", "guide": "ever：今までに"}, {"en": "I have a friend whose father works as a pilot.", "ja": "私には、父親がパイロットをしている友人がいる。", "point": "所有格の関係代名詞 whose。「whose＋名詞」で「その～が」と訳す。whose father が節の主語。", "guide": "work as：～として働く／pilot：パイロット"}, {"en": "This is the town where my mother was born and raised.", "ja": "ここは母が生まれ育った町だ。", "point": "関係副詞 where。先行詞が場所（the town）で、後ろは完全な文が続く。be born and raised「生まれ育つ」。", "guide": "be born and raised：生まれ育つ"}, {"en": "I still remember the day when we first met at school.", "ja": "私たちは学校で初めて出会った日のことを今でも覚えている。", "point": "関係副詞 when。先行詞が時（the day）。when 以下は完全な文で、the day を修飾する。", "guide": ""}, {"en": "Tell me the reason why you were absent yesterday.", "ja": "昨日欠席した理由を教えてください。", "point": "関係副詞 why。the reason why ～「～する理由」。why 以下は完全な文が続く。", "guide": "absent：欠席して"}, {"en": "The language in which the poem was written is Latin.", "ja": "その詩が書かれた言語はラテン語だ。", "point": "前置詞＋関係代名詞（in which）。write in a language「ある言語で書く」の in が前に出た形。動詞は is。", "guide": "poem：詩／Latin：ラテン語"}, {"en": "He passed the exam, which made his parents very happy.", "ja": "彼は試験に合格し、それが両親をとても喜ばせた。", "point": "非制限用法の which。前の文全体（合格したこと）を受けて「そしてそれが～」と訳す。カンマがある点に注意。", "guide": "pass the exam：試験に合格する"}, {"en": "The girl singing on the stage is my younger sister.", "ja": "ステージで歌っている少女は私の妹だ。", "point": "現在分詞 singing の後置修飾。「歌っている少女」と名詞の後ろから修飾する。文の動詞は is。", "guide": "stage：ステージ・舞台"}, {"en": "The language spoken in Brazil is Portuguese, not Spanish.", "ja": "ブラジルで話されている言語はスペイン語ではなくポルトガル語だ。", "point": "過去分詞 spoken の後置修飾。言語は「話される」側なので過去分詞を使う。not Spanish は補足の否定。", "guide": "Portuguese：ポルトガル語／Spanish：スペイン語"}, {"en": "I read a letter written by a soldier during the war.", "ja": "私は戦争中に兵士によって書かれた手紙を読んだ。", "point": "過去分詞 written の後置修飾。a letter written by ～「～によって書かれた手紙」。during the war は時を表す。", "guide": "soldier：兵士"}, {"en": "Walking along the river, we saw many cherry trees in bloom.", "ja": "川沿いを歩いていると、満開の桜の木をたくさん見た。", "point": "現在分詞の分詞構文（同時）。主語 we の動作で「歩いているときに」と訳す。in bloom「満開で」。", "guide": "along：～に沿って／in bloom：満開で"}, {"en": "Being tired after the long trip, she went to bed early.", "ja": "長い旅の後で疲れていたので、彼女は早く寝た。", "point": "分詞構文（理由）。Being tired は Because she was tired と同じ意味で、「疲れていたので」と訳す。", "guide": ""}, {"en": "He sat on the bench with his eyes closed.", "ja": "彼は目を閉じてベンチに座っていた。", "point": "with＋O＋過去分詞（付帯状況）。「Oを～した状態で」。eyes は閉じられる側なので過去分詞 closed。", "guide": ""}, {"en": "Written in simple English, this book is suitable for beginners.", "ja": "簡単な英語で書かれているので、この本は初心者に適している。", "point": "過去分詞の分詞構文（理由）。主語 this book は書かれる側なので Written で始まる。As it is written in simple English と書き換えられる。", "guide": "suitable for：～に適した／beginner：初心者"}, {"en": "What surprised me most was the size of the stadium.", "ja": "私を最も驚かせたのは、スタジアムの大きさだった。", "point": "what 節が主語。「～なこと・もの」と訳す名詞節。動詞は was で、補語は the size of the stadium。", "guide": ""}, {"en": "She is the only student who answered all the questions correctly.", "ja": "彼女はすべての質問に正しく答えた唯一の生徒だ。", "point": "the only＋名詞＋関係代名詞 who。「～した唯一の…」と訳す。who answered 以下が student を修飾する。", "guide": ""}, {"en": "Weather permitting, we will hold the festival in the park.", "ja": "天気が許せば、公園で祭りを開く予定だ。", "point": "独立分詞構文。分詞の意味上の主語 weather が文の主語と異なるため残っている。If weather permits と同じ意味。", "guide": "permit：許す／hold：開く・開催する／festival：祭り"}]}, {"id": "tr-c", "letter": "C", "title": "英文和訳 C — 名詞節・不定詞・動名詞", "desc": "what・whether・thatの名詞節、to不定詞、動名詞を含む文を、節や句の切れ目を見極めて訳す練習です。", "dateLabel": "2026年12月18日", "questions": [{"en": "What surprised me most was the silence in the hall.", "ja": "私を最も驚かせたのは、ホールの中の静けさだった。", "point": "what節が文の主語になっている。「〜すること・もの」と訳し、動詞はwas。What surprised me mostでひとまとまりとして読む。", "guide": "silence：静けさ"}, {"en": "I wonder whether the train will arrive on time in this snow.", "ja": "この雪で、電車が時間どおりに着くかどうか気になる。", "point": "whether節がwonderの目的語で「〜かどうか」。whether以下は平叙文の語順（主語＋動詞）になる。", "guide": "wonder：〜かなと思う、心配する／on time：時間どおりに"}, {"en": "The fact that he passed the exam surprised everyone in his class.", "ja": "彼が試験に合格したという事実は、クラスのみんなを驚かせた。", "point": "that節がfactの内容を説明する同格のthat。「〜という事実」と訳す。文の主語はThe fact that he passed the exam全体。", "guide": ""}, {"en": "She could not decide which dress to wear to the party.", "ja": "彼女はパーティーにどのドレスを着ていくか決められなかった。", "point": "「疑問詞＋to不定詞」は名詞の働きをし、decideの目的語。「何を〜すべきか・どれを〜すべきか」と訳す。", "guide": ""}, {"en": "It is important for students to review their notes every day.", "ja": "生徒が毎日ノートを復習することは大切だ。", "point": "for studentsがto reviewの意味上の主語。「生徒が復習すること」と、forの後ろを動作の主体として訳す。", "guide": "review：復習する"}, {"en": "We are looking forward to seeing you again next spring.", "ja": "来年の春、またあなたに会えるのを楽しみにしています。", "point": "look forward toのtoは前置詞なので、後ろは動名詞seeing。「〜するのを楽しみに待つ」という慣用表現。", "guide": "look forward to 〜ing：〜するのを楽しみに待つ"}, {"en": "He was too tired to finish the report before midnight.", "ja": "彼は疲れすぎていて、真夜中までにレポートを終えられなかった。", "point": "too 〜 to …は「〜すぎて…できない」。否定の意味が含まれることに注意する。", "guide": ""}, {"en": "This is exactly what I have been looking for.", "ja": "これはまさに私がずっと探していたものだ。", "point": "what節が補語で「〜するもの・こと」。look forの目的語がwhatで、節の先頭に置かれている。", "guide": "exactly：まさに、ちょうど"}, {"en": "She is used to speaking in front of large audiences.", "ja": "彼女は大勢の聴衆の前で話すことに慣れている。", "point": "be used to 〜ingは「〜することに慣れている」。toは前置詞なので後ろは動名詞。used to do（以前は〜した）と区別する。", "guide": "audience：聴衆、観客"}, {"en": "That the earth goes around the sun is well known.", "ja": "地球が太陽の周りを回っていることは、よく知られている。", "point": "that節が文の主語。「〜ということ」と訳す。主語が長いため、動詞isが後ろに来る形になっている。", "guide": ""}, {"en": "We need a quiet place to study for the final exam.", "ja": "私たちには、期末試験のために勉強する静かな場所が必要だ。", "point": "to studyがplaceを後ろから修飾する形容詞的用法。「勉強するための場所」と訳す。", "guide": ""}, {"en": "Please tell me how to get to the nearest station.", "ja": "一番近い駅への行き方を教えてください。", "point": "how to 〜は「〜する方法・〜の仕方」。tell meの目的語になっている。", "guide": ""}, {"en": "I cannot help laughing whenever I see that funny photo.", "ja": "その面白い写真を見るたびに、笑わずにはいられない。", "point": "cannot help 〜ingは「〜せずにはいられない」という動名詞の慣用表現。wheneverは「〜する時はいつでも」。", "guide": "cannot help 〜ing：〜せずにはいられない／whenever：〜する時はいつでも"}, {"en": "Whether you agree or not, we must make a decision today.", "ja": "あなたが賛成しようとしまいと、私たちは今日決定しなければならない。", "point": "whether 〜 or notは「〜であろうとなかろうと」という譲歩の表現。主節はwe must make a decision。", "guide": "make a decision：決定する"}, {"en": "The doctor advised him to take more rest at home.", "ja": "医者は彼に、家でもっと休むように助言した。", "point": "advise＋人＋to不定詞で「人に〜するよう助言する」。to takeの意味上の主語はhim。", "guide": "advise：助言する"}, {"en": "On arriving at the airport, she called her parents immediately.", "ja": "空港に着くとすぐに、彼女は両親に電話した。", "point": "on 〜ingは「〜するとすぐに」。前置詞onの後ろに動名詞が来る形で、主節の主語sheがarrivingの主体。", "guide": "immediately：すぐに"}, {"en": "She is proud of what she has achieved so far.", "ja": "彼女はこれまでに成し遂げたことを誇りに思っている。", "point": "what節が前置詞ofの目的語。「〜したこと」と訳す。so farは「これまでのところ」。", "guide": "be proud of：〜を誇りに思う／achieve：成し遂げる／so far：これまでのところ"}, {"en": "He hurried to the station, only to find the train had left.", "ja": "彼は駅へ急いだが、電車はすでに出てしまったあとだった。", "point": "only to 〜は「〜しただけだった」という残念な結果を表す副詞的用法。had leftは過去完了で、着いた時点より前に出発していたことを示す。", "guide": ""}, {"en": "This book is worth reading more than once.", "ja": "この本は何度も読む価値がある。", "point": "be worth 〜ingは「〜する価値がある」という動名詞の慣用表現。readingの目的語は主語のThis book。", "guide": "be worth 〜ing：〜する価値がある"}, {"en": "Do you know when the library closes on Sundays?", "ja": "図書館が日曜日に何時に閉まるか知っていますか。", "point": "when以下がknowの目的語になる間接疑問文。疑問詞の後ろは平叙文の語順（the library closes）になる。", "guide": ""}]}, {"id": "tr-d", "letter": "D", "title": "英文和訳 D — 受動態・比較・時制と助動詞", "desc": "受動態、比較の慣用表現、完了形や「助動詞＋have＋過去分詞」を含む文を、時制と意味の関係を読み取って訳す練習です。", "dateLabel": "2026年12月18日", "questions": [{"en": "The mountain is covered with snow all year round.", "ja": "その山は一年中雪に覆われている。", "point": "be covered withは「〜で覆われている」という受動態の慣用表現。動作主ではなく状態を表すため、byではなくwithを使う。", "guide": "be covered with：〜で覆われている／all year round：一年中"}, {"en": "The more you practice, the better your English will become.", "ja": "練習すればするほど、あなたの英語は上手になるだろう。", "point": "the＋比較級 〜, the＋比較級 …は「〜すればするほど、ますます…」という比較の慣用表現。前半と後半の対応を読み取る。", "guide": ""}, {"en": "She has lived in this small town since she was born.", "ja": "彼女は生まれてからずっと、この小さな町に住んでいる。", "point": "現在完了の継続用法。since she was born（生まれてから）が継続の起点を示す。", "guide": ""}, {"en": "He must have missed the last train last night.", "ja": "彼は昨夜、最終電車に乗り遅れたにちがいない。", "point": "must have＋過去分詞は「〜したにちがいない」という過去の推量。現在の推量must beと区別する。", "guide": "miss：乗り遅れる"}, {"en": "Visitors are not allowed to take photos inside the temple.", "ja": "訪問者は、その寺院の中で写真を撮ることを許されていない。", "point": "be allowed to 〜「〜することを許されている」は受動態の慣用表現。主語Visitorsは「許される」側で、否定はare not allowedとなる。", "guide": "temple：寺院"}, {"en": "This problem is not as difficult as it looks.", "ja": "この問題は、見た目ほど難しくはない。", "point": "not as 〜 as …は「…ほど〜ではない」。it looksは「見た目には」という意味で、比較の基準になっている。", "guide": ""}, {"en": "The movie had already started when we arrived at the theater.", "ja": "私たちが映画館に着いた時、映画はすでに始まっていた。", "point": "過去完了had startedは、過去のある時点（arrived）より前に起きたことを表す。alreadyが「すでに」を強める。", "guide": "theater：映画館、劇場"}, {"en": "You should have told me the truth much earlier.", "ja": "あなたはもっと早く私に真実を言うべきだった。", "point": "should have＋過去分詞は「〜すべきだったのに（しなかった）」という過去への後悔・非難を表す。", "guide": "truth：真実"}, {"en": "The meeting was put off because of the heavy rain.", "ja": "会議は大雨のため延期された。", "point": "put off（延期する）という句動詞の受動態。because ofの後ろは名詞が来て「〜のため」と訳す。", "guide": "put off：延期する／because of：〜のため"}, {"en": "This bag is three times as heavy as that one.", "ja": "このかばんはあのかばんの3倍の重さがある。", "point": "倍数表現「数字＋times as 〜 as …」で「…の〜倍〜だ」と訳す。that oneはthat bagを指す。", "guide": "times：〜倍"}, {"en": "Have you ever tried eating raw fish in Japan?", "ja": "日本で生魚を食べたことがありますか。", "point": "現在完了の経験用法。everは疑問文で「今までに」という意味になる。", "guide": "raw：生の"}, {"en": "Mt. Fuji is known all over the world as a symbol of Japan.", "ja": "富士山は日本の象徴として世界中で知られている。", "point": "be known asは「〜として知られている」。be known for（〜で有名だ）との使い分けに注意する。", "guide": "symbol：象徴"}, {"en": "No other river in Japan is longer than the Shinano River.", "ja": "日本の他のどの川も、信濃川より長くはない。", "point": "No other 〜 比較級 than …は「他のどの〜も…より〜ではない」、つまり最上級の意味を表す比較表現。", "guide": ""}, {"en": "By next April, she will have worked here for ten years.", "ja": "来年の4月までに、彼女はここで10年間働いたことになる。", "point": "未来完了will have＋過去分詞。by next April（来年の4月までに）という未来の時点までの継続を表す。", "guide": ""}, {"en": "She cannot have stolen the money because she is honest.", "ja": "彼女は正直なので、そのお金を盗んだはずがない。", "point": "cannot have＋過去分詞は「〜したはずがない」という過去の強い否定推量。must have（〜したにちがいない）と対になる。", "guide": "honest：正直な"}, {"en": "He was seen to enter the building late at night.", "ja": "彼は夜遅くにその建物に入るのを見られた。", "point": "知覚動詞seeの受動態では、原形不定詞がto不定詞に戻る。be seen to 〜で「〜するのを見られる」。", "guide": ""}, {"en": "The weather is getting colder and colder these days.", "ja": "このところ、天気はますます寒くなっている。", "point": "比較級＋and＋比較級は「ますます〜」という変化の強調。get＋形容詞は「〜になる」。", "guide": ""}, {"en": "It has been raining since early this morning.", "ja": "今朝早くからずっと雨が降り続いている。", "point": "現在完了進行形has been 〜ingは、過去から現在まで続いている動作を表す。sinceが起点を示す。", "guide": ""}, {"en": "We were given a warm welcome at the airport.", "ja": "私たちは空港で温かい歓迎を受けた。", "point": "SVOO（give＋人＋もの）の受動態で、間接目的語のWeが主語になっている。「与えられた」より「受けた」と訳すと自然。", "guide": ""}, {"en": "I prefer reading books to watching TV at night.", "ja": "私は夜、テレビを見るより本を読むほうが好きだ。", "point": "prefer A to Bは「BよりAを好む」という比較の慣用表現。AとBには同じ形（動名詞）が並ぶ。", "guide": "prefer A to B：BよりAを好む"}]}, {"id": "tr-e", "letter": "E", "title": "英文和訳 E — 仮定法・倒置と強調・接続表現", "desc": "仮定法、否定語の倒置、強調構文と、譲歩・理由・目的を表す接続表現を中心に訳す練習です。", "dateLabel": "2026年12月18日", "questions": [{"en": "If I were rich, I would donate money to poor children.", "ja": "もし私がお金持ちだったら、貧しい子どもたちに寄付をするのに。", "point": "仮定法過去。現実に反する現在の仮定は If＋主語＋過去形、主節は would＋動詞の原形。be動詞は主語によらず were を使う。", "guide": "donate：寄付する"}, {"en": "If you had left earlier, you would have caught the train.", "ja": "もっと早く出発していたら、その電車に間に合っていただろう。", "point": "仮定法過去完了。過去の事実に反する仮定は If＋had＋過去分詞、主節は would have＋過去分詞。", "guide": "catch the train：電車に間に合う"}, {"en": "I wish I could speak French as fluently as she does.", "ja": "彼女のように流暢にフランス語が話せたらいいのに。", "point": "wish＋仮定法過去。現在の願望は wish＋主語＋過去形（ここでは could）で表す。as fluently as she does の does は speaks の代わり。", "guide": "fluently：流暢に"}, {"en": "He speaks as if he were an expert on local history.", "ja": "彼は地元の歴史の専門家であるかのように話す。", "point": "as if＋仮定法過去。事実と違う「まるで〜のように」は as if＋過去形で表す。", "guide": "expert：専門家"}, {"en": "Never have I experienced such severe cold before.", "ja": "こんなに厳しい寒さを経験したのは初めてだ。", "point": "否定語 Never が文頭に出ると、疑問文の語順（have I experienced）に倒置する。such＋形容詞＋名詞で「こんなに〜な…」。", "guide": "severe：厳しい"}, {"en": "Hardly had the game started when rain began to pour down.", "ja": "試合が始まるやいなや、雨が激しく降り出した。", "point": "Hardly had＋主語＋過去分詞＋when〜「〜するやいなや…」。文頭の Hardly のために倒置が起こる。", "guide": "pour down：（雨が）激しく降る"}, {"en": "Not until midnight did the festival finally come to an end.", "ja": "真夜中になってようやく、その祭りは終わった。", "point": "Not until〜が文頭に出ると、主節は did the festival... と倒置する。「〜になってようやく…」という意味。", "guide": "come to an end：終わる"}, {"en": "It was the new coach that changed the team's attitude completely.", "ja": "チームの姿勢をすっかり変えたのは、新しいコーチだった。", "point": "強調構文 It is/was〜that...。主語 the new coach を強調している。that 以下が残りの文。", "guide": "attitude：姿勢・態度"}, {"en": "It was not until she turned thirty that she started learning the piano.", "ja": "彼女がピアノを習い始めたのは、30歳になってからだった。", "point": "It was not until〜that...「〜になって初めて…する」。until の後ろの時を強調する形。", "guide": "turn thirty：30歳になる"}, {"en": "I do hope that our team will win the final match.", "ja": "私たちのチームが決勝戦に勝つことを、本当に願っている。", "point": "強調のdo。動詞 hope の前に do を置いて、気持ちを強めている。that 以下が hope の目的語。", "guide": ""}, {"en": "Although the hotel was expensive, its service was far from perfect.", "ja": "そのホテルは高かったが、サービスは決して完璧とは言えなかった。", "point": "although＝〜だけれども（譲歩）。far from〜は「決して〜ではない」という否定の強調。", "guide": "far from〜：決して〜ではない"}, {"en": "No matter how carefully she explained, some students remained confused.", "ja": "彼女がどんなに丁寧に説明しても、何人かの生徒は混乱したままだった。", "point": "No matter how＋副詞「どんなに〜しても」（譲歩）。remain＋形容詞で「〜のままである」。", "guide": "remain：〜のままである／confused：混乱した"}, {"en": "Even if it rains tomorrow, the outdoor concert will be held.", "ja": "たとえ明日雨が降っても、野外コンサートは開催される。", "point": "even if＝たとえ〜でも（仮定の譲歩）。will be held は未来の受動態「開催される」。", "guide": "outdoor：野外の／hold：開催する"}, {"en": "Since the library is crowded, let's study at a quiet café.", "ja": "図書館が混んでいるので、静かなカフェで勉強しよう。", "point": "since＝〜なので（理由）。相手も分かっている前提の理由を述べるときに使う。", "guide": ""}, {"en": "Now that winter has come, the lake is covered with ice.", "ja": "冬が来たので、湖は氷で覆われている。", "point": "now that＝今や〜なので（理由）。is covered with〜は受動態で「〜で覆われている」。", "guide": "be covered with〜：〜で覆われている"}, {"en": "She spoke slowly so that everyone could understand her explanation.", "ja": "彼女は、みんなが説明を理解できるように、ゆっくり話した。", "point": "so that＋主語＋could「〜できるように」（目的）。主節が過去形なので could を使う。", "guide": ""}, {"en": "Take an umbrella in case it rains this afternoon.", "ja": "午後に雨が降るといけないので、傘を持って行きなさい。", "point": "in case＋文「〜するといけないので」。起こるかもしれない事態への備えを表す。", "guide": "in case〜：〜するといけないので"}, {"en": "If it were not for water, no living thing could survive.", "ja": "水がなければ、どんな生き物も生き延びられないだろう。", "point": "If it were not for〜「もし〜がなければ」（現在の仮定）。主節は could＋原形。", "guide": "living thing：生き物／survive：生き延びる"}, {"en": "Were I in your position, I would accept the offer immediately.", "ja": "もし私があなたの立場だったら、その申し出をすぐに受け入れるだろう。", "point": "if を省略した倒置。Were I〜は If I were〜と同じ仮定法過去の条件節。", "guide": "position：立場／offer：申し出"}, {"en": "You cannot enter the laboratory unless you wear safety glasses.", "ja": "安全眼鏡をかけなければ、その実験室に入ることはできない。", "point": "unless＝〜しない限り・〜でなければ（if〜not と同じ働き）。", "guide": "laboratory：実験室／safety glasses：安全眼鏡"}]}, {"id": "tr-f", "letter": "F", "title": "英文和訳 F — 総合（慣用句・群動詞）", "desc": "入試頻出の慣用句・群動詞・前置詞表現を中心に、これまでの分野も混ぜた総合問題です。", "dateLabel": "2026年12月18日", "questions": [{"en": "It is hard to keep up with rapid changes in technology.", "ja": "技術の急速な変化についていくのは難しい。", "point": "形式主語 it＋to不定詞。真の主語は to keep up with... 以下。keep up with〜は「〜についていく」。", "guide": "keep up with〜：〜についていく／rapid：急速な"}, {"en": "We are looking forward to visiting the new aquarium next month.", "ja": "私たちは来月、新しい水族館を訪れるのを楽しみにしている。", "point": "look forward to〜ing「〜するのを楽しみに待つ」。to は前置詞なので、後ろは動名詞 visiting になる。", "guide": "look forward to〜ing：〜するのを楽しみに待つ／aquarium：水族館"}, {"en": "He is used to getting up early every morning.", "ja": "彼は毎朝早く起きることに慣れている。", "point": "be used to〜ing「〜することに慣れている」。used to＋動詞の原形「以前は〜した」と混同しないこと。", "guide": "be used to〜ing：〜することに慣れている"}, {"en": "She studied hard to make up for the time she had lost.", "ja": "彼女は失った時間を取り戻すために、一生懸命勉強した。", "point": "make up for〜＝〜を埋め合わせる・取り戻す。the time she had lost は関係代名詞が省略された形で「彼女が失った時間」。", "guide": "make up for〜：〜を埋め合わせる・取り戻す"}, {"en": "Students should take advantage of the library's free online resources.", "ja": "生徒は図書館の無料のオンライン資料を活用すべきだ。", "point": "take advantage of〜＝〜を利用する・活用する。should は「〜すべきだ」という助言。", "guide": "take advantage of〜：〜を活用する／resource：資料・資源"}, {"en": "In spite of the heavy traffic, we arrived at the airport on time.", "ja": "ひどい渋滞にもかかわらず、私たちは時間どおりに空港に着いた。", "point": "in spite of〜＝〜にもかかわらず。前置詞句なので後ろは名詞（the heavy traffic）が来る。although＋文との違いに注意。", "guide": "in spite of〜：〜にもかかわらず／traffic：交通・渋滞／on time：時間どおりに"}, {"en": "Instead of complaining, he suggested a practical solution to the problem.", "ja": "文句を言う代わりに、彼はその問題への実用的な解決策を提案した。", "point": "instead of〜ing「〜する代わりに」。of の後ろは動名詞 complaining。", "guide": "instead of〜：〜の代わりに／complain：文句を言う／practical：実用的な／solution：解決策"}, {"en": "According to the forecast, it is supposed to snow tonight.", "ja": "天気予報によると、今夜は雪が降ることになっている。", "point": "according to〜＝〜によると。be supposed to〜は「〜することになっている」という予定・見込み。", "guide": "according to〜：〜によると／forecast：予報／be supposed to〜：〜することになっている"}, {"en": "Thanks to her advice, I was able to finish the report.", "ja": "彼女の助言のおかげで、私はレポートを終えることができた。", "point": "thanks to〜＝〜のおかげで。was able to〜は過去の「〜することができた」。", "guide": "thanks to〜：〜のおかげで"}, {"en": "The young doctor is in charge of the emergency department.", "ja": "その若い医師は救急部門を担当している。", "point": "be in charge of〜＝〜を担当している。主語 The young doctor に対する補語の働き。", "guide": "be in charge of〜：〜を担当している／emergency：救急・緊急／department：部門"}, {"en": "How did you come up with such an interesting idea?", "ja": "どうやってそんな面白い考えを思いついたのですか。", "point": "come up with〜＝〜を思いつく。such a/an＋形容詞＋名詞で「そんなに〜な…」。", "guide": "come up with〜：〜を思いつく"}, {"en": "Don't put off until tomorrow what you can do today.", "ja": "今日できることを明日まで延ばしてはいけない。", "point": "put off〜＝〜を延期する。what you can do today は名詞節で put off の目的語。", "guide": "put off〜：〜を延期する"}, {"en": "We ran out of fuel on our way to the mountains.", "ja": "私たちは山へ向かう途中で燃料を使い果たした。", "point": "run out of〜＝〜を使い果たす・切らす。on one's way to〜は「〜へ向かう途中で」。", "guide": "run out of〜：〜を使い果たす／fuel：燃料"}, {"en": "Few people are aware of the danger hidden in this medicine.", "ja": "この薬に潜む危険に気づいている人はほとんどいない。", "point": "be aware of〜＝〜に気づいている。hidden in this medicine は過去分詞の後置修飾で the danger を修飾する。", "guide": "be aware of〜：〜に気づいている／hidden：隠れた・潜んだ"}, {"en": "Exercise is important for mental health as well as physical health.", "ja": "運動は体の健康だけでなく、心の健康にとっても大切だ。", "point": "A as well as B「BだけでなくAも」。important for mental health が主で、as well as physical health が付け加え。", "guide": "mental：心の・精神の／physical：体の・身体の"}, {"en": "The festival attracted not only local residents but also foreign tourists.", "ja": "その祭りは地元の住民だけでなく、外国の観光客も引きつけた。", "point": "not only A but also B「AだけでなくBも」。A と B には同じ形（名詞句）が並ぶ。", "guide": "attract：引きつける／resident：住民"}, {"en": "Many elderly people have difficulty using smartphones and online services.", "ja": "多くの高齢者は、スマートフォンやオンラインサービスを使うのに苦労している。", "point": "have difficulty (in)〜ing「〜するのに苦労する」。using 以下が苦労の内容。", "guide": "elderly：高齢の／have difficulty〜ing：〜するのに苦労する"}, {"en": "Regular exercise prevents us from gaining too much weight.", "ja": "定期的な運動は、私たちが体重を増やしすぎるのを防いでくれる。", "point": "prevent A from〜ing「Aが〜するのを防ぐ」。us が A、gaining 以下が防がれる内容。", "guide": "prevent A from〜ing：Aが〜するのを防ぐ／gain weight：体重が増える"}, {"en": "The new station is likely to be completed within two years.", "ja": "新しい駅は2年以内に完成する可能性が高い。", "point": "be likely to〜「〜しそうだ・〜する可能性が高い」。to be completed は不定詞の受動態。", "guide": "be likely to〜：〜する可能性が高い／within：〜以内に"}, {"en": "In terms of price, this model is superior to the others.", "ja": "価格の面では、このモデルは他のものより優れている。", "point": "in terms of〜＝〜の面では。be superior to〜は「〜より優れている」で、than ではなく to を使う比較表現。", "guide": "in terms of〜：〜の面では／superior to〜：〜より優れている"}]}];
+var state = { currentId:null, guide:false, showAll:false };
+function $(id){return document.getElementById(id)}
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function render(){
+  var total = SETS.reduce(function(a,s){return a+s.questions.length},0);
+  $("countSets").textContent = SETS.length;
+  $("countQs").textContent = total;
+  $("catCount").textContent = SETS.length+"セット ・ 全"+total+"問";
+  $("list").innerHTML = SETS.map(function(s){
+    return '<article class="card">'
+      + '<div class="card-top"><span class="badge badge-extra">英文和訳 ・ '+s.letter+'</span><span class="date">'+s.dateLabel+'</span></div>'
+      + '<h3>'+esc(s.title)+'</h3>'
+      + '<p>'+esc(s.desc)+'</p>'
+      + '<div class="tags"><span class="tag">'+s.questions.length+'問</span><span class="tag">ガイドつき</span><span class="tag">文法ポイント解説つき</span></div>'
+      + '<div class="card-foot"><button class="btn primary" onclick="openDetail(\''+s.id+'\')">問題を見る</button>'
+      + '<button class="btn" onclick="downloadSet(\''+s.id+'\',false)">⬇ PDF（問題のみ）</button>'
+      + '<button class="btn" onclick="downloadSet(\''+s.id+'\',true)">⬇ PDF（解答つき）</button></div>'
+      + '</article>';
+  }).join("");
+}
+
+function openDetail(id){
+  state.currentId = id;
+  state.showAll = false;
+  renderDetail();
+}
+function renderDetail(){
+  var s = SETS.find(function(x){return x.id===state.currentId});
+  if(!s) return;
+  document.body.classList.add("detail-mode");
+  var html = '<div class="detail-head"><span class="badge badge-extra">英文和訳 ・ '+s.letter+'</span>'
+    + '<h2>'+esc(s.title)+'</h2><p>'+esc(s.desc)+'　／　全'+s.questions.length+'問 ・ '+s.dateLabel+'追加</p></div>';
+  html += '<div class="detail-toolbar">'
+    + '<div class="toggle" role="group" aria-label="ガイド切替">'
+    + '<button id="tgGuideOff" class="'+(!state.guide?'active':'')+'" onclick="setGuide(false)">ガイドなし</button>'
+    + '<button id="tgGuideOn" class="'+(state.guide?'active':'')+'" onclick="setGuide(true)">ガイドあり</button></div>'
+    + '<button class="btn" id="toggleAllBtn" onclick="toggleAllAnswers()">'+(state.showAll?'解答をすべて隠す':'解答をすべて表示')+'</button>'
+    + '<span class="spacer"></span>'
+    + '<button class="btn" onclick="closeDetail()">⌂ ホームに戻る</button>'
+    + '<button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button>'
+    + '<button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
+  html += '<div class="qs">';
+  s.questions.forEach(function(q,i){
+    html += '<div class="q"><div class="q-num">Question '+(i+1)+'</div>'
+      + '<div class="q-en">'+esc(q.en)+'</div>';
+    if(q.guide){
+      html += '<div class="guide'+(state.guide?' show':'')+'" id="guide-'+i+'"><b>ガイド</b>　'+esc(q.guide)+'</div>';
+    }
+    html += '<button class="btn ans-btn" id="ansBtn-'+i+'" onclick="toggleAnswer('+i+')">'+(state.showAll?'解答を隠す':'解答を見る')+'</button>'
+      + '<div class="answer-box'+(state.showAll?' show':'')+'" id="ans-'+i+'">'
+      + '<div class="ja">'+esc(q.ja)+'</div>'
+      + '<div class="point"><b>文法ポイント</b>　'+esc(q.point)+'</div></div></div>';
+  });
+  html += '</div>';
+  var d = $("detail");
+  d.innerHTML = html;
+  d.classList.add("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function setGuide(v){
+  state.guide = v;
+  var off=$("tgGuideOff"), on=$("tgGuideOn");
+  if(off) off.classList.toggle("active", !v);
+  if(on) on.classList.toggle("active", v);
+  document.querySelectorAll(".guide").forEach(function(g){ g.classList.toggle("show", v); });
+}
+function toggleAnswer(i){
+  var box=$("ans-"+i), btn=$("ansBtn-"+i);
+  if(!box) return;
+  var show = !box.classList.contains("show");
+  box.classList.toggle("show", show);
+  if(btn) btn.textContent = show ? "解答を隠す" : "解答を見る";
+}
+function toggleAllAnswers(){
+  state.showAll = !state.showAll;
+  document.querySelectorAll(".answer-box").forEach(function(b){ b.classList.toggle("show", state.showAll); });
+  document.querySelectorAll(".ans-btn").forEach(function(b){ b.textContent = state.showAll ? "解答を隠す" : "解答を見る"; });
+  var t=$("toggleAllBtn"); if(t) t.textContent = state.showAll ? "解答をすべて隠す" : "解答をすべて表示";
+}
+function closeDetail(){
+  document.body.classList.remove("detail-mode");
+  $("detail").classList.remove("open");
+  $("detail").innerHTML="";
+  state.currentId=null;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* PDF */
+function pdfFileName(s, withAnswers){
+  var base = s.title.replace(/[\\\/:*?"<>|]/g,"").replace(/[\s　]+/g,"_").replace(/—/g,"_").replace(/_+/g,"_");
+  return base+"_"+(withAnswers?"解答つき":(state.guide?"問題のみ_ガイドつき":"問題のみ"))+".pdf";
+}
+function showPdfToast(msg, sticky){
+  var t = $("pdfToast");
+  t.textContent = msg;
+  t.classList.add("show");
+  if(!sticky){ setTimeout(function(){ t.classList.remove("show"); }, 4000); }
+}
+function hidePdfToast(){ $("pdfToast").classList.remove("show"); }
+function pdfBlocks(s, withAnswers){
+  var blocks = [];
+  blocks.push({t:"英語宿題 ・ 英文読解 — 英文和訳 ・ "+s.letter+" ・ "+s.dateLabel+(withAnswers?" ・ 解答・解説つき":(state.guide?" ・ 問題のみ（ガイドつき）":" ・ 問題のみ")), size:24, color:"#666666", gap:8});
+  blocks.push({t:s.title, size:42, bold:true, gap:8});
+  blocks.push({t:s.desc, size:25, color:"#444444", gap:6});
+  blocks.push({t:"全"+s.questions.length+"問　／　名前：＿＿＿＿＿＿＿＿　日付：＿＿＿＿＿＿＿＿", size:25, color:"#444444", gap:16, rule:true});
+  s.questions.forEach(function(q, i){
+    blocks.push({t:"QUESTION "+(i+1), size:22, bold:true, color:"#0f766e", gap:2, keepNext:true});
+    blocks.push({t:q.en, size:29, gap:4});
+    if((withAnswers || state.guide) && q.guide){
+      blocks.push({t:"ガイド："+q.guide, size:24, color:"#92400e", indent:14, gap:4});
+    }
+    if(withAnswers){
+      blocks.push({t:q.ja, size:27, bold:true, color:"#134e4a", indent:14, gap:2});
+      blocks.push({t:"文法ポイント："+q.point, size:25, color:"#134e4a", indent:14, gap:2});
+    } else {
+      blocks.push({t:"", size:10, gap:34});
+    }
+    blocks.push({t:"", size:10, gap:12});
+  });
+  return blocks;
+}
+function generatePdfBlob(s, withAnswers){
+  var PW = 1654, PH = 2339, M = 130, MAXW = PW - M * 2, BOTTOM = PH - 130;
+  var FONT = "'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif";
+  var blocks = pdfBlocks(s, withAnswers);
+  var measure = document.createElement("canvas").getContext("2d");
+  function fontFor(b){ return (b.bold ? "700 " : "400 ") + b.size + "px " + FONT; }
+  function wrap(text, b){
+    measure.font = fontFor(b);
+    var max = MAXW - (b.indent || 0);
+    if(!text) return [""];
+    var lines = [], cur = "";
+    var chars = text.split("");
+    for(var i = 0; i < chars.length; i++){
+      var ch = chars[i];
+      if(ch === " " && cur === "") continue;
+      if(cur && measure.measureText(cur + ch).width > max){ lines.push(cur); cur = (ch === " " ? "" : ch); }
+      else cur += ch;
+    }
+    if(cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  }
+  var pages = [], ctx = null, y = 0;
+  function newPage(){
+    var c = document.createElement("canvas");
+    c.width = PW; c.height = PH;
+    var x = c.getContext("2d");
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, PW, PH);
+    pages.push(c); ctx = x; y = M;
+  }
+  newPage();
+  blocks.forEach(function(b){
+    var lh = Math.round(b.size * 1.55);
+    var lines = wrap(b.t, b);
+    var need = lines.length * lh + (b.gap || 0);
+    if(b.keepNext) need += lh * 2;
+    if(y + need > BOTTOM && y > M + 10) newPage();
+    ctx.font = fontFor(b); ctx.fillStyle = b.color || "#111111"; ctx.textBaseline = "top";
+    lines.forEach(function(line){
+      if(y + lh > BOTTOM){
+        newPage();
+        ctx.font = fontFor(b); ctx.fillStyle = b.color || "#111111"; ctx.textBaseline = "top";
+      }
+      if(line) ctx.fillText(line, M + (b.indent || 0), y);
+      y += lh;
+    });
+    y += (b.gap || 0);
+    if(b.rule){
+      ctx.strokeStyle = "#dddddd"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(M, y - 8); ctx.lineTo(PW - M, y - 8); ctx.stroke();
+    }
+  });
+  pages.forEach(function(c, i){
+    var x = c.getContext("2d");
+    x.font = "400 22px " + FONT; x.fillStyle = "#888888"; x.textBaseline = "alphabetic";
+    var txt = (i + 1) + " / " + pages.length;
+    x.fillText(txt, PW - M - x.measureText(txt).width, PH - 54);
+  });
+  return pdfFromCanvases(pages);
+}
+function pdfFromCanvases(pages){
+  var enc = new TextEncoder();
+  var chunks = [], offsets = [], length = 0;
+  function push(bytes){ chunks.push(bytes); length += bytes.length; }
+  function pushStr(str){ push(enc.encode(str)); }
+  pushStr("%PDF-1.4\n");
+  offsets[1] = length;
+  pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  var kids = pages.map(function(_, i){ return (3 + i * 3) + " 0 R"; }).join(" ");
+  offsets[2] = length;
+  pushStr("2 0 obj\n<< /Type /Pages /Kids [" + kids + "] /Count " + pages.length + " >>\nendobj\n");
+  pages.forEach(function(c, i){
+    var pageId = 3 + i * 3, contentId = 4 + i * 3, imageId = 5 + i * 3;
+    var dataUrl = c.toDataURL("image/jpeg", 0.92);
+    var b64 = dataUrl.substring(dataUrl.indexOf(",") + 1);
+    var bin = atob(b64);
+    var jpg = new Uint8Array(bin.length);
+    for(var j = 0; j < bin.length; j++) jpg[j] = bin.charCodeAt(j);
+    offsets[pageId] = length;
+    pushStr(pageId + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 " + imageId + " 0 R >> >> /Contents " + contentId + " 0 R >>\nendobj\n");
+    var content = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
+    offsets[contentId] = length;
+    pushStr(contentId + " 0 obj\n<< /Length " + content.length + " >>\nstream\n" + content + "endstream\nendobj\n");
+    offsets[imageId] = length;
+    pushStr(imageId + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + c.width + " /Height " + c.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n");
+    push(jpg);
+    pushStr("\nendstream\nendobj\n");
+  });
+  var xrefPos = length;
+  var maxObj = 2 + pages.length * 3;
+  pushStr("xref\n0 " + (maxObj + 1) + "\n");
+  pushStr("0000000000 65535 f \n");
+  for(var k = 1; k <= maxObj; k++){
+    var off = String(offsets[k]);
+    while(off.length < 10) off = "0" + off;
+    pushStr(off + " 00000 n \n");
+  }
+  pushStr("trailer\n<< /Size " + (maxObj + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
+  return new Blob(chunks, {type:"application/pdf"});
+}
+var dlUrl = null;
+function downloadSet(id, withAnswers){
+  var s = SETS.find(function(x){return x.id===id});
+  if(!s) return;
+  showPdfToast("PDFを作成しています…少々お待ちください", true);
+  setTimeout(function(){
+    try {
+      var blob = generatePdfBlob(s, withAnswers);
+      if(!blob || blob.size < 1000) throw new Error("pdf generation failed");
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = pdfFileName(s, withAnswers);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      hidePdfToast();
+      if(dlUrl && dlUrl !== url){ try{ URL.revokeObjectURL(dlUrl); }catch(e){} }
+      dlUrl = url;
+      $("dlTitle").textContent = withAnswers ? "解答つきPDFができました" : "問題PDFができました";
+      $("dlMeta").textContent = s.title + " ／ 全" + s.questions.length + "問";
+      $("dlNote").textContent = "ダウンロードを開始しました。自動で保存が始まらない場合は、下の「PDFを開く」を押してPDFを表示し、開いた画面の保存ボタンから保存してください。";
+      var saveLink = $("dlSave"), openLink = $("dlOpen");
+      saveLink.href = url; saveLink.setAttribute("download", pdfFileName(s, withAnswers));
+      openLink.href = url;
+      $("dlModal").style.display = "flex";
+    } catch(e){
+      hidePdfToast();
+      showPdfToast("PDFの作成に失敗しました。もう一度お試しください。");
+    }
+  }, 40);
+}
+function closeDownloadModal(){ $("dlModal").style.display = "none"; }
+$("dlCloseBtn").addEventListener("click", closeDownloadModal);
+$("dlModal").addEventListener("click", function(e){ if(e.target===this) closeDownloadModal(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDownloadModal(); });
+
+(function(){
+  var w=$("howWrap"); if(!w) return;
+  try{
+    if(!localStorage.getItem("eigo-shukudai-translation-how-seen")){ w.open=true; localStorage.setItem("eigo-shukudai-translation-how-seen","1"); }
+  }catch(e){ w.open=true; }
+})();
+render();
+</script>
+</body>
+</html>
