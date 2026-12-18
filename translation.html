@@ -78,7 +78,7 @@ button{font:inherit;min-height:44px}
 .qs{padding:6px 18px 18px}
 .q{padding:16px 0;border-bottom:1px solid var(--line)}
 .q:last-child{border-bottom:0}
-.q-num{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--teal);text-transform:uppercase}
+.q-num{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--teal);text-transform:uppercase}
 .q-en{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;line-height:1.65;margin:6px 0 8px;overflow-wrap:break-word}
 .guide{display:none;background:var(--amber-bg);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.7;margin:0 0 10px}
 .guide.show{display:block}
@@ -225,7 +225,7 @@ function renderDetail(){
     + '<button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
   html += '<div class="qs">';
   s.questions.forEach(function(q,i){
-    html += '<div class="q"><div class="q-num">Question '+(i+1)+'</div>'
+    html += '<div class="q"><div class="q-num">'+(i+1)+'</div>'
       + '<div class="q-en">'+esc(q.en)+'</div>';
     if(q.guide){
       html += '<div class="guide'+(state.guide?' show':'')+'" id="guide-'+i+'"><b>ガイド</b>　'+esc(q.guide)+'</div>';
@@ -288,7 +288,7 @@ function pdfBlocks(s, withAnswers){
   blocks.push({t:s.desc, size:25, color:"#444444", gap:6});
   blocks.push({t:"全"+s.questions.length+"問　／　名前：＿＿＿＿＿＿＿＿　日付：＿＿＿＿＿＿＿＿", size:25, color:"#444444", gap:16, rule:true});
   s.questions.forEach(function(q, i){
-    blocks.push({t:"QUESTION "+(i+1), size:22, bold:true, color:"#0f766e", gap:2, keepNext:true});
+    blocks.push({t:String(i+1), size:24, bold:true, color:"#0f766e", gap:2, keepNext:true});
     blocks.push({t:q.en, size:29, gap:4});
     if((withAnswers || state.guide) && q.guide){
       blocks.push({t:"ガイド："+q.guide, size:24, color:"#92400e", indent:14, gap:4});
