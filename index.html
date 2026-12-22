@@ -164,6 +164,25 @@ body.detail-mode .wrap{padding-bottom:92px}
 #homeBar button{font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--navy);border:none;border-radius:999px;padding:13px 34px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.22);min-width:min(320px,86vw)}
 @media(prefers-color-scheme:dark){#homeBar button{background:#eef0f2;color:#111}}
 #homeBar button:active{transform:scale(.98)}
+/* Points sheet (view while solving) */
+#pointsFab{display:none;position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;font:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--teal);border:none;border-radius:999px;padding:12px 18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);min-height:46px}
+body.detail-mode.has-points #pointsFab{display:block}
+#pointsFab:active{transform:scale(.97)}
+#pointsBackdrop{display:none;position:fixed;inset:0;background:rgba(10,14,18,.45);z-index:46}
+#pointsBackdrop.open{display:block}
+#pointsSheet{position:fixed;left:0;right:0;bottom:0;z-index:47;background:var(--surface);color:var(--text);border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .25s ease;max-height:64vh;display:flex;flex-direction:column}
+#pointsSheet.open{transform:translateY(0)}
+#pointsSheet.pinned{max-height:38vh}
+.points-sheet-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.points-sheet-head strong{font-size:15px}
+.points-sheet-head .spacer{flex:1}
+.points-sheet-head button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.points-sheet-head button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+#pointsSheetBody{overflow:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));font-size:13.5px;line-height:1.8;background:var(--blue-bg)}
+#pointsSheetBody ul{margin:0;padding-left:18px}
+body.points-pinned .wrap{padding-bottom:42vh}
+@media(min-width:760px){#pointsSheet{left:auto;width:min(480px,92vw);border-radius:18px 0 0 0}}
+
 @media(max-width:700px){
   .wrap{padding:0 12px 56px}
   .controls{padding:10px 0 8px}
@@ -192,7 +211,7 @@ body.detail-mode .wrap{padding-bottom:92px}
 #pdfToast.show{display:block}
 body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
 @media print{
-  .controls,.how-wrap,.how,.card,.cat-head,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar,#homeBar{display:none!important}
+  .controls,.how-wrap,.how,.card,.cat-head,.unit-head,.steps,.result-line,.footer,.detail-toolbar,.print-hint,.top-meta,.dl-backdrop,.sheet-toolbar,#homeBar,#pointsFab,#pointsSheet,#pointsBackdrop{display:none!important}
   body{background:#fff;color:#000}
   .wrap{max-width:none;padding:0}
   .detail{box-shadow:none;border:0;display:block!important}
@@ -214,11 +233,12 @@ body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
       <span class="pill">最終追加 <b>2026年12月16日</b></span>
     </div>
     <a class="page-link" href="translation.html"><strong>英文読解ページ</strong><span class="arrow">→</span></a>
+    <a class="page-link" href="choice.html"><strong>選択問題ページ</strong><span class="arrow">→</span></a>
     <details class="how-wrap" id="howWrap">
       <summary>使い方</summary>
     <div class="how" aria-label="使い方">
       <div><strong>1. 探す</strong><span>単元名・日付・キーワードで検索できます。単元やレベル（基礎レベル1→基礎レベル2→標準レベル→受験レベル）で絞ることもできます。</span></div>
-      <div><strong>2. 解く</strong><span>「問題を見る」でそのまま解けます。選択問題は選択肢を押すと、その場で正誤と解説が表示されます。</span></div>
+      <div><strong>2. 解く</strong><span>「問題を見る」でそのまま解けます。選択問題は選択肢を押すと、その場で正誤と解説が表示されます。問題を開いている間、右下の「ポイント復習」ボタンでポイントを見ながら解けます（「下に固定」で画面の下に表示したままにもできます）。</span></div>
       <div><strong>3. PDFでダウンロード</strong><span>各セットの「PDFダウンロード」を押すと、その場でPDFファイルがダウンロードされます。印刷して紙のプリントとしても使えます。</span></div>
     </div>
     </details>
@@ -266,6 +286,12 @@ body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
 <div id="pdfToast" role="status"></div>
 
 <div id="homeBar"><button onclick="closeDetail()" aria-label="ホームに戻る">⌂ ホームに戻る</button></div>
+<button id="pointsFab" onclick="openPoints()" aria-label="ポイント復習を見る">ポイント復習</button>
+<div id="pointsBackdrop" onclick="closePoints()"></div>
+<div id="pointsSheet" role="dialog" aria-label="ポイント復習">
+  <div class="points-sheet-head"><strong>ポイント復習</strong><span class="spacer"></span><button id="pointsPinBtn" onclick="togglePinPoints()">下に固定</button><button onclick="closePoints()" aria-label="閉じる">閉じる ✕</button></div>
+  <div id="pointsSheetBody"></div>
+</div>
 
 <!-- Download sheet (fallback) -->
 <div id="dlModal" class="dl-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
@@ -12019,6 +12045,49 @@ function render(){
   $("list").innerHTML = html;
 }
 function openDetail(id, showAns, printMode){ renderDetail(id, showAns, printMode); }
+
+function splitPoints(str){
+  var raw = String(str||"").split("／").map(function(p){return p.trim()}).filter(Boolean), out = [], buf = [];
+  function isShortEn(p){ return !/[\u3040-\u30ff\u4e00-\u9fff]/.test(p) && p.length <= 26; }
+  function unbalanced(s){ return s && ((s.split("（").length > s.split("）").length) || (s.split("「").length > s.split("」").length)); }
+  raw.forEach(function(p, i){
+    var prev = out[out.length-1];
+    if(isShortEn(p) && prev && !unbalanced(prev) && i < raw.length-1){ buf.push(p); return; }
+    if(buf.length){
+      var closed = /[。）」]$/.test(prev||"");
+      if(closed && !unbalanced(prev)){ p = buf.join("・") + "・" + p; }
+      else if(prev){ out[out.length-1] = prev + "・" + buf.join("・"); }
+      else { p = buf.join("・") + "・" + p; }
+      buf = [];
+      prev = out[out.length-1];
+    }
+    if(prev && (unbalanced(prev) || /^[）」]/.test(p) || /^など/.test(p) || isShortEn(p))){
+      out[out.length-1] = prev + "・" + p;
+    } else out.push(p);
+  });
+  if(buf.length){ if(out.length) out[out.length-1] += "・" + buf.join("・"); else out.push(buf.join("・")); }
+  return out;
+}
+function openPoints(){
+  var sheet = $("pointsSheet");
+  sheet.classList.add("open");
+  if(!sheet.classList.contains("pinned")) $("pointsBackdrop").classList.add("open");
+}
+function closePoints(){
+  var sheet = $("pointsSheet");
+  sheet.classList.remove("open","pinned");
+  $("pointsBackdrop").classList.remove("open");
+  document.body.classList.remove("points-pinned");
+  var b = $("pointsPinBtn"); if(b){ b.classList.remove("active"); b.textContent = "下に固定"; }
+}
+function togglePinPoints(){
+  var sheet = $("pointsSheet"), b = $("pointsPinBtn");
+  var pinned = sheet.classList.toggle("pinned");
+  sheet.classList.add("open");
+  $("pointsBackdrop").classList.toggle("open", !pinned);
+  document.body.classList.toggle("points-pinned", pinned);
+  if(b){ b.classList.toggle("active", pinned); b.textContent = pinned ? "固定を外す" : "下に固定"; }
+}
 function renderDetail(id, showAns, printMode){
   state.currentId=id; state.showAnswers=!!showAns;
   var s = SETS.find(function(x){return x.id===id});
@@ -12030,7 +12099,7 @@ function renderDetail(id, showAns, printMode){
     + '<h2>'+s.title+'</h2><p>'+s.dateLabel+' 追加 ・ 全'+s.questions.length+'問 ・ 目安 '+s.mins+'分<br>'+s.desc+'</p></div>';
   html += '<div class="detail-toolbar"><div class="toggle" role="group" aria-label="表示切替"><button id="tbQ" class="'+(!state.showAnswers?'active':'')+'" onclick="setAns(false)">問題のみ</button><button id="tbA" class="'+(state.showAnswers?'active':'')+'" onclick="setAns(true)">解答・解説を表示</button></div><span class="spacer"></span><button class="btn" onclick="closeDetail()">⌂ ホームに戻る</button><button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button><button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
   html += '<p class="print-hint">「PDFでダウンロード」を押すと、その場でPDFファイルがダウンロードされます。作成には少し時間がかかることがあります。ダウンロードしたPDFはそのまま印刷して使えます。</p>';
-  if(s.points){ var pItems=s.points.split("／"); html += '<details class="points"><summary>ポイント復習（'+pItems.length+'項目）<span class="hint">タップで開く</span></summary><ul>' + pItems.map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></details>'; }
+  if(s.points){ var pItems=splitPoints(s.points); html += '<details class="points"><summary>ポイント復習（'+pItems.length+'項目）<span class="hint">タップで開く</span></summary><ul>' + pItems.map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></details>'; }
   html += '<div class="qs" id="qs">';
   var curSec = null, secCount = 0;
   s.questions.forEach(function(q, idx){
@@ -12056,6 +12125,9 @@ function renderDetail(id, showAns, printMode){
   html += '</div>';
   d.innerHTML = html;
   d.classList.add("open");
+  closePoints();
+  document.body.classList.toggle("has-points", !!s.points);
+  if(s.points){ $("pointsSheetBody").innerHTML = "<ul>" + splitPoints(s.points).map(function(p){return "<li>"+p+"</li>"}).join("") + "</ul>"; }
   d.scrollIntoView({behavior:"smooth", block:"start"});
   if(printMode){ setTimeout(function(){ /* keep hint visible */ }, 100); }
 }
@@ -12082,7 +12154,7 @@ function checkChoice(btn, qIdx, cIdx){
   var ba=document.getElementById("tbA"), bq=document.getElementById("tbQ");
   // keep as is; answers partially shown is fine
 }
-function closeDetail(){ document.body.classList.remove("detail-mode"); $("detail").classList.remove("open"); $("detail").innerHTML=""; state.currentId=null; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function closeDetail(){ closePoints(); document.body.classList.remove("detail-mode","has-points"); $("detail").classList.remove("open"); $("detail").innerHTML=""; state.currentId=null; render(); window.scrollTo({top:0,behavior:"smooth"}); }
 function plainText(html){
   var d=document.createElement("div"); d.innerHTML=html.replace(/<br\s*\/?>/gi,"\n");
   return (d.textContent||"").replace(/\u00a0/g," ").trim();
@@ -12101,7 +12173,7 @@ function buildDocHtml(s, withAnswers){
     var ans = withAnswers ? "<div style='background:#eef7f4;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.7'>"+q.exp+"</div>" : "";
     rows += "<section style='padding:14px 0;border-bottom:1px solid #e5e7eb'><div style='font-size:12px;font-weight:700;color:#0f766e;letter-spacing:.06em'>"+label+"</div><div style='font-size:15px;line-height:1.8;margin:6px 0 8px'>"+q.q+"</div>"+choices+ans+"</section>";
   });
-  var pointsHtml = s.points ? "<div style='background:#eff6ff;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:13.5px;line-height:1.8'><b>ポイント復習</b><ul style='margin:6px 0 0;padding-left:18px'>"+s.points.split("／").map(function(p){return "<li>"+p+"</li>"}).join("")+"</ul></div>" : "";
+  var pointsHtml = s.points ? "<div style='background:#eff6ff;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:13.5px;line-height:1.8'><b>ポイント復習</b><ul style='margin:6px 0 0;padding-left:18px'>"+splitPoints(s.points).map(function(p){return "<li>"+p+"</li>"}).join("")+"</ul></div>" : "";
   return "<!doctype html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>"+s.title+"</title><style>body{font-family:sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#111;line-height:1.7}h1{font-size:20px;line-height:1.4;margin:4px 0} .meta{color:#666;font-size:13px} .en{font-family:Georgia,serif} .blank{display:inline-block;min-width:64px;border-bottom:2px solid #111;text-align:center} .fill-note{color:#666;font-size:13px}@media print{body{padding:0}}</style></head><body>"
     + "<div class='meta'>英語宿題 ・ "+s.unit+" ・ "+s.step+" ・ "+s.levelLabel+" ・ "+s.dateLabel+(withAnswers?" ・ 解答・解説つき":" ・ 問題のみ")+"</div>"
     + "<h1>"+s.title+"</h1><p class='meta'>"+s.desc+"　／　全"+s.questions.length+"問 ・ 目安 "+s.mins+"分　／　名前：＿＿＿＿＿＿＿＿　日付：＿＿＿＿＿＿＿＿</p>"
@@ -12117,7 +12189,7 @@ function buildPlainText(s, withAnswers){
   lines.push("");
   if(s.points){
     lines.push("【ポイント復習】");
-    s.points.split("／").forEach(function(p){ lines.push("・"+p); });
+    splitPoints(s.points).forEach(function(p){ lines.push("・"+p); });
     lines.push("");
   }
   var curSec = null, secCount = 0;
@@ -12170,7 +12242,7 @@ function pdfBlocks(s, withAnswers){
   blocks.push({t:"全"+s.questions.length+"問 ・ 目安 "+s.mins+"分　／　名前：＿＿＿＿＿＿＿＿　日付：＿＿＿＿＿＿＿＿", size:25, color:"#444444", gap:16, rule:true});
   if(s.points){
     blocks.push({t:"ポイント復習", size:28, bold:true, gap:4});
-    s.points.split("／").forEach(function(p){ blocks.push({t:"・"+p, size:25, gap:2, indent:6}); });
+    splitPoints(s.points).forEach(function(p){ blocks.push({t:"・"+p, size:25, gap:2, indent:6}); });
     blocks.push({t:"", size:10, gap:10});
   }
   var curSec = null, secCount = 0;
@@ -12379,7 +12451,7 @@ function showPrintSheet(){
   html += '<div class="sheet-body">';
   html += '<span class="badge '+(s.type==="review"?"badge-review":"badge-extra")+'">'+s.typeLabel+' ・ '+s.unit+' ・ '+s.step+(withAnswers?' ・ 解答・解説つき':' ・ 問題のみ')+'</span>';
   html += '<h2>'+s.title+'</h2><p class="sheet-meta">'+s.dateLabel+' 追加 ・ 全'+s.questions.length+'問 ・ 目安 '+s.mins+'分　／　名前：＿＿＿＿＿＿＿＿　日付：＿＿＿＿＿＿＿＿</p><p class="sheet-meta">'+s.desc+'</p>';
-  if(s.points){ html += '<div class="sheet-points"><strong>ポイント復習</strong><ul>' + s.points.split("／").map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></div>'; }
+  if(s.points){ html += '<div class="sheet-points"><strong>ポイント復習</strong><ul>' + splitPoints(s.points).map(function(p){return '<li>'+p+'</li>'}).join("") + '</ul></div>'; }
   var curSec = null, secCount = 0;
   s.questions.forEach(function(q, idx){
     if(q.sec && q.sec !== curSec){
