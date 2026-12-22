@@ -165,9 +165,12 @@ body.detail-mode .wrap{padding-bottom:92px}
 @media(prefers-color-scheme:dark){#homeBar button{background:#eef0f2;color:#111}}
 #homeBar button:active{transform:scale(.98)}
 /* Points sheet (view while solving) */
-#pointsFab{display:none;position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;font:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--teal);border:none;border-radius:999px;padding:12px 18px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);min-height:46px}
+#pointsFab{display:none;font:inherit;font-size:15px;font-weight:800;color:#fff;background:var(--teal);border:none;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.22);min-height:50px;white-space:nowrap}
 body.detail-mode.has-points #pointsFab{display:block}
 #pointsFab:active{transform:scale(.97)}
+#homeBar{gap:10px}
+body.detail-mode.has-points #homeBar button{flex:1 1 auto}
+body.detail-mode.has-points #homeBar #homeBtn{min-width:0}
 #pointsBackdrop{display:none;position:fixed;inset:0;background:rgba(10,14,18,.45);z-index:46}
 #pointsBackdrop.open{display:block}
 #pointsSheet{position:fixed;left:0;right:0;bottom:0;z-index:47;background:var(--surface);color:var(--text);border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .25s ease;max-height:64vh;display:flex;flex-direction:column}
@@ -238,7 +241,7 @@ body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
       <summary>使い方</summary>
     <div class="how" aria-label="使い方">
       <div><strong>1. 探す</strong><span>単元名・日付・キーワードで検索できます。単元やレベル（基礎レベル1→基礎レベル2→標準レベル→受験レベル）で絞ることもできます。</span></div>
-      <div><strong>2. 解く</strong><span>「問題を見る」でそのまま解けます。選択問題は選択肢を押すと、その場で正誤と解説が表示されます。問題を開いている間、右下の「ポイント復習」ボタンでポイントを見ながら解けます（「下に固定」で画面の下に表示したままにもできます）。</span></div>
+      <div><strong>2. 解く</strong><span>「問題を見る」でそのまま解けます。選択問題は選択肢を押すと、その場で正誤と解説が表示されます。問題を開いている間、下の「ポイントを開く」ボタンでポイントを見ながら解けます（「下に固定」で画面の下に表示したままにもできます）。</span></div>
       <div><strong>3. PDFでダウンロード</strong><span>各セットの「PDFダウンロード」を押すと、その場でPDFファイルがダウンロードされます。印刷して紙のプリントとしても使えます。</span></div>
     </div>
     </details>
@@ -285,8 +288,7 @@ body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
 
 <div id="pdfToast" role="status"></div>
 
-<div id="homeBar"><button onclick="closeDetail()" aria-label="ホームに戻る">⌂ ホームに戻る</button></div>
-<button id="pointsFab" onclick="openPoints()" aria-label="ポイント復習を見る">ポイント復習</button>
+<div id="homeBar"><button id="homeBtn" onclick="closeDetail()" aria-label="ホームに戻る">⌂ ホームに戻る</button><button id="pointsFab" onclick="openPoints()" aria-label="ポイントを開く">ポイントを開く</button></div>
 <div id="pointsBackdrop" onclick="closePoints()"></div>
 <div id="pointsSheet" role="dialog" aria-label="ポイント復習">
   <div class="points-sheet-head"><strong>ポイント復習</strong><span class="spacer"></span><button id="pointsPinBtn" onclick="togglePinPoints()">下に固定</button><button onclick="closePoints()" aria-label="閉じる">閉じる ✕</button></div>
