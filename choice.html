@@ -132,6 +132,17 @@ body.detail-mode #pdfToast{bottom:calc(96px + env(safe-area-inset-bottom))}
   .answer-box{display:none}
   .answer-box.show{display:block;background:#f3f4f6}
     }
+
+#ansOverlay{display:none;position:fixed;inset:0;z-index:60;background:var(--bg,#faf8f4);overflow-y:auto}
+#ansOverlay.open{display:block}
+#ansOverlay .ans-wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+#ansOverlay h2{font-size:20px;margin:10px 0 4px}
+#ansOverlay .ans-sec{font-weight:700;margin:16px 0 4px;color:var(--accent,#b7791f)}
+#ansOverlay .ans-list{font-size:17px}
+#ansOverlay .ans-list span{display:inline-block;margin:0 14px 6px 0;white-space:nowrap}
+#ansOverlay .ans-list.long span{display:block;white-space:normal;font-size:15px}
+#ansOverlay .ans-close{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg,#faf8f4) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line,#e5ded2)}
+#ansOverlay .ans-close button{background:var(--card,#fff);border:1px solid var(--line,#e5ded2);border-radius:999px;padding:9px 18px;min-height:40px;font-size:13.5px;cursor:pointer;color:var(--text,#2b2b2b)}
 </style>
 </head>
 <body>
@@ -224,7 +235,7 @@ function renderDetail(){
     + '<button id="tbQ" class="'+(!state.showAll?'active':'')+'" onclick="setAns(false)">問題のみ</button>'
     + '<button id="tbA" class="'+(state.showAll?'active':'')+'" onclick="setAns(true)">解答・解説を表示</button></div>'
     + '<span class="spacer"></span>'
-    + '<button class="btn" onclick="closeDetail()">⌂ ホームに戻る</button>'
+    + '<button class="btn" onclick="closeDetail()">⌂ ホームに戻る</button><button class="btn" onclick="openAnswers(\''+s.id+'\')">答え一覧</button>'
     + '<button class="btn" onclick="downloadSet(\''+s.id+'\',false)">問題をPDFでダウンロード</button>'
     + '<button class="btn primary" onclick="downloadSet(\''+s.id+'\',true)">解答つきをPDFでダウンロード</button></div>';
   html += '<div class="qs">';
@@ -444,6 +455,33 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDown
 })();
 render();
 </script>
-<p style="text-align:center;padding:0 16px 90px"><a href="answers.html">答え一覧ページ</a></p>
+<div id="ansOverlay"></div>
+<script>
+function ansText(q){
+  if(q.choices) return 'ABCD'[q.answer];
+  if(q.ja) return q.ja;
+  var e=(q.exp||'').replace(/<[^>]+>/g,'').replace(/^答え：/,'');
+  return e.split(' — ')[0].trim();
+}
+function openAnswers(id){
+  var s=SETS.find(function(x){return x.id===id}); if(!s) return;
+  var secs=[];
+  s.questions.forEach(function(q){
+    var sec=q.sec||'';
+    if(!secs.length||secs[secs.length-1][0]!==sec) secs.push([sec,[]]);
+    secs[secs.length-1][1].push(ansText(q));
+  });
+  var html='<div class="ans-wrap"><h2>'+esc(s.title)+' — 答え一覧</h2><div>答えのみ・解説なし</div>';
+  secs.forEach(function(sec){
+    var long=sec[1].some(function(a){return a.length>3});
+    if(sec[0]) html+='<div class="ans-sec">'+esc(sec[0])+'</div>';
+    html+='<div class="ans-list'+(long?' long':'')+'">'+sec[1].map(function(a,i){return '<span>（'+(i+1)+'）'+esc(a)+'</span>'}).join('')+'</div>';
+  });
+  html+='</div><div class="ans-close"><button onclick="closeAnswers()">✕ 閉じる</button></div>';
+  var ov=document.getElementById('ansOverlay');
+  ov.innerHTML=html; ov.classList.add('open'); ov.scrollTop=0;
+}
+function closeAnswers(){document.getElementById('ansOverlay').classList.remove('open')}
+</script>
 </body>
 </html>
